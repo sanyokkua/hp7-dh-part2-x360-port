@@ -128,7 +128,7 @@ struct FileObject final : Waitable
     bool isDirectory = false;
     bool synchronous = true;
     uint64_t position = 0;
-    // A movie (.vp6): when it opened, and whether a skip has ended it (game/movie_skip.h).
+    // A movie (.wmv): when it opened, and whether a skip has ended it (game/movie_skip.h).
     std::chrono::steady_clock::time_point opened = std::chrono::steady_clock::now();
     bool movieSkipped = false;
     // Directory enumeration.

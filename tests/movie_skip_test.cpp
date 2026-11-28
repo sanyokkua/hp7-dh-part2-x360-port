@@ -26,18 +26,18 @@ int main()
     using namespace game::movieskip;
 
     // Story cutscenes: skippable.
-    CHECK(Skippable("GAME:\\HD\\DLA1_0.vp6"));
-    CHECK(Skippable("GAME:\\HD\\TSP1_0.vp6"));
-    CHECK(Skippable("GAME:\\HD\\XL2_0_Combined.vp6"));
-    CHECK(Skippable("game:\\hd\\mim_1_11_pt1.VP6"));
-    // The boot logo and the title's loops and transitions answer the buttons themselves.
-    CHECK(!Skippable("GAME:\\HD\\E3_logo.vp6"));
-    CHECK(!Skippable("GAME:\\HD\\01_TO_SKULL.vp6"));
-    CHECK(!Skippable("GAME:\\HD\\02_SKULL_LOOP.vp6"));
-    CHECK(!Skippable("GAME:\\HD\\04_CLOUD_LOOP.vp6"));
-    CHECK(!Skippable("GAME:\\HD\\06_FROM_SKULL_TO_DEATHEATER.vp6"));
-    // Not a movie.
-    CHECK(!Skippable("GAME:\\DH1_English.pck"));
+    CHECK(Skippable("GAME:\\HD\\CS01.wmv"));
+    CHECK(Skippable("GAME:\\HD\\CS03_A.wmv"));
+    CHECK(Skippable("game:\\hd\\cs21.WMV"));
+    CHECK(Skippable("GAME:\\HD\\CharacterHistory.wmv"));
+    CHECK(Skippable("GAME:\\PAL\\CS10.wmv"));
+    // the boot logos and the title's loop: the title handles the buttons itself
+    CHECK(!Skippable("GAME:\\HD\\Logopt1.wmv"));
+    CHECK(!Skippable("GAME:\\HD\\LogosLoop.wmv"));
+    CHECK(!Skippable("game:\\hd\\logosloop.wmv"));
+    // not movies
+    CHECK(!Skippable("GAME:\\DH2_CS01.pck"));
+    CHECK(!Skippable("GAME:\\HD\\DLA1_0.vp6"));
     CHECK(!Skippable("save:\\auto.sav"));
     CHECK(!Skippable(""));
 

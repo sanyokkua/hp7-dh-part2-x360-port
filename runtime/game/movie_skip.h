@@ -1,24 +1,22 @@
 // SpeedBreaker runtime. GPL-3.0-or-later (see COPYING).
 //
-// Cutscene skip. TODO(DH2): written for DH1, whose cutscenes are VP6 files (.vp6). DH2's movies are WMV through
-// XMV in hd/ and pal/, so no path matches and the skip stays off until its file names are known (and the
-// test names). DH1's: the game's story cutscenes are VP6 movies (HD/*.vp6) that its
-// own player streams from disc in 512 KB reads; no button ends one (A, B, X, Y, Start and Back were pressed for
-// the whole 77 s of DLA1_0 with no effect). A press of Start or Back during one makes the file layer
-// (kernel/imports_file.cpp) answer the player's next read with end of file: the player ends the movie the way it
-// ends one that has been read to the end (the same StopMovie call and the same next step, within about a second),
-// so the game's own state follows and nothing is forced. docs/PORTING.md, "Cutscene skip".
+// Cutscene skip. Deathly Hallows - Part 2's story cutscenes are WMV movies (HD\CS01.wmv .. CS21.wmv,
+// CharacterHistory.wmv; the game asks for HD\<language>\<name> first) that the XDK's XMV player streams from
+// disc; no button ends one (A, Start and Back mid-CS01 did nothing). A press of Start or Back during one makes the
+// file layer (kernel/imports_file.cpp) answer the player's next read with end of file, so the player ends the movie
+// the way it ends one read to the end and the game's own state follows; nothing is forced. DH1's design (VP6
+// there). docs/PORTING.md, "Cutscene skip".
 #pragma once
 #include <cctype>
 #include <string_view>
 
 namespace game::movieskip
 {
-    // A story cutscene. Not the boot logo (E3_logo) and not the title's loops and transitions (01_..06_*): the
-    // game's title handles the buttons for those itself.
+    // A story cutscene: any .wmv but the boot logos and the title's loop (Logopt1, LogosLoop): the title handles
+    // the buttons for those itself.
     inline bool Skippable(std::string_view path)
     {
-        constexpr std::string_view ext = ".vp6";
+        constexpr std::string_view ext = ".wmv";
         if (path.size() <= ext.size())
             return false;
         for (size_t i = 0; i < ext.size(); i++)
@@ -26,10 +24,7 @@ namespace game::movieskip
                 return false;
         size_t slash = path.find_last_of("\\/:");
         std::string_view name = slash == std::string_view::npos ? path : path.substr(slash + 1);
-        if (name.size() >= 3 && std::isdigit(static_cast<unsigned char>(name[0])) && std::isdigit(static_cast<unsigned char>(name[1])) &&
-            name[2] == '_')
-            return false;
-        constexpr std::string_view logo = "e3_logo";
+        constexpr std::string_view logo = "logo";
         if (name.size() >= logo.size())
         {
             bool same = true;
