@@ -138,7 +138,7 @@ int main(int argc, char** argv)
     // WantedRenderScale is the test's composition: NativeShape for a
     // setting, NativeAuto over AutoRenderScale (AutoNativeScale) for Auto.
     CHECK(renderer.find("return s_nativeShape ? video::NativeShape(a, regionW, regionH)") != std::string::npos, "a setting's scale moved");
-    CHECK(renderer.find("return s_nativeShape ? video::NativeAuto(sx, sy, regionW, regionH, s_scaleBudget)") != std::string::npos, "Auto's scale moved");
+    CHECK(renderer.find("return s_nativeShape ? video::NativeAuto(sx, sy, regionW, regionH, AutoBudget())") != std::string::npos, "Auto's scale moved");
 
     printf(g_failures ? "%d FAILED\n" : "resolution labels OK\n", g_failures);
     return g_failures ? 1 : 0;
