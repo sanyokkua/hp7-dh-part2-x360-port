@@ -4,8 +4,8 @@ user's disc against (relative path, size, SHA-256 of every file).
     python3 scripts/gen_install_manifest.py game-hp7b/files
 
 Harry Potter and the Deathly Hallows - Part 2 (USA, title 45410955): the disc's
-game files (data.big, data2.big, default.xex, movies.big, music.big and the
-135 saves/**/*.auto chapter checkpoints); the $SystemUpdate folder is the console's, not the
+game files (default.xex, the Wwise .pck banks, the zlib *.bin.gz levels and the
+WMV movies in hd/ and pal/: 143 files); the $SystemUpdate folder is the console's, not the
 game's, and is left out (the installer copies only the files listed).
 
 Run it over a known-good extracted dump (extract-xiso output), or over a list

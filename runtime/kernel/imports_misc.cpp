@@ -28,3 +28,11 @@ PPC_FUNC(__imp__KeSetDisableBoostThread) { (void)base; ctx.r3.u64 = 0; }
 // KeLockL2 / KeUnlockL2: L2 cache locking, a performance hint.
 PPC_FUNC(__imp__KeLockL2) { (void)base; ctx.r3.u64 = 0; }
 PPC_FUNC(__imp__KeUnlockL2) { (void)base; }
+
+// KeSetCurrentProcessType(type): moves the calling thread's process between
+// title and system pools. One process here. DH2 imports it (DH1 did not).
+PPC_FUNC(__imp__KeSetCurrentProcessType) { (void)base; }
+
+// VdSetDisplayModeOverride(...): forces a display mode on the console's video
+// encoder; Xenia answers success and changes nothing. The host window decides.
+PPC_FUNC(__imp__VdSetDisplayModeOverride) { (void)base; ctx.r3.u64 = 0; }

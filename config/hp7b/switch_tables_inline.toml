@@ -1,1 +1,64 @@
-# Empty until the DH2 disc is surveyed (DH1's inline tables were removed at the fork).
+# bctr 0x821c1df4 in 0x821c1c38: absolute table at 0x821c1df8, index r17, 29 entries (no bounds check)
+[[switch]]
+base = 0x821C1DE8
+r = 17
+labels = [
+    0x821C1E6C,
+    0x821C1FEC,
+    0x821C20A0,
+    0x821C2134,
+    0x821C21C4,
+    0x821C226C,
+    0x821C232C,
+    0x821C23EC,
+    0x821C24A8,
+    0x821C254C,
+    0x821C25B4,
+    0x821C25E0,
+    0x821C25EC,
+    0x821C26E0,
+    0x821C274C,
+    0x821C27A8,
+    0x821C2830,
+    0x821C294C,
+    0x821C2C74,
+    0x821C2E74,
+    0x821C2EDC,
+    0x821C3060,
+    0x821C30E8,
+    0x821C3194,
+    0x821C31BC,
+    0x821C329C,
+    0x821C3348,
+    0x821C3350,
+    0x821C34A4,
+]
+
+# bctr 0x82428a30 in 0x82428658: absolute table at 0x82428a34, index r18, 21 entries (no bounds check)
+[[switch]]
+base = 0x82428A24
+r = 18
+labels = [
+    0x82428A88,
+    0x82428A88,
+    0x82428BE4,
+    0x82428A88,
+    0x82428A88,
+    0x82428B70,
+    0x82428A88,
+    0x82428AFC,
+    0x82428A88,
+    0x82428A88,
+    0x82428BE4,
+    0x82428BE4,
+    0x82428A88,
+    0x82428A88,
+    0x82428BE4,
+    0x82428BE4,
+    0x82428BE4,
+    0x82428BE4,
+    0x82428A88,
+    0x82428A88,
+    0x82428A88,
+]
+

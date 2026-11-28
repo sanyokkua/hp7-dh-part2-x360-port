@@ -189,18 +189,19 @@ GAMES = {
     ),
     # Harry Potter and the Deathly Hallows - Part 2 (Xbox 360, USA; title 45410955),
     # default.xex SHA-256 885309ad... (EA Bright Light engine, XDK 2.0.20500).
-    # TODO(DH2): text, pdata and data are None until game-hp7b/survey/xexsurvey.txt
-    # exists (DH1's were 0x820C0000-0x823B4244 and so on: wrong for this xex). The
-    # survey scripts fail on None, loudly, instead of reading the wrong ranges.
+    # Sections from game-hp7b/survey/xexsurvey.txt (DH2's default.xex).
     'hp7b': dict(
         config='config/hp7b/hp7b.toml',
         switch_tables='config/hp7b/switch_tables.toml',
         switch_tables_inline='config/hp7b/switch_tables_inline.toml',
         survey='game-hp7b/survey',
         ppc='ppc-hp7b',
-        text=None,
-        pdata=None,
-        data=None,
+        text=(0x82120000, 0x825F0830),
+        pdata=(0x820FB600, 0x821123F8),
+        data=[(0x82000400, 0x820FB420), (0x82600000, 0x82786938)],
+        # 0x823BC078: shared tail (li r11,29; srawi; and; blr) of the leaf
+        # compare chains at 0x823BBE70 and 0x823BC03C (find_entry_points.py).
+        entries=[0x823BC078],
         drop=set(),
         add=[],
         manual_bounds={},

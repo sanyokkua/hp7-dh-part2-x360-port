@@ -84,6 +84,15 @@ def entry_like(v):
         (p == 0x4E800420 and any(k == 'data' for k, _ in refs[v]))
 
 cand = sorted(v for v in refs if v not in fnstarts and v not in labels and entry_like(v))
+# Manual entries (games.py 'entries'): mid-function branch targets the
+# entry_like() rule misses. DH2's 0x823BC078 is a shared tail of two leaf
+# compare chains, reached by `bf` from 0x823BBE70's chain (the word before it
+# is a conditional branch, not blr/padding/b).
+for v in G.get('entries', []):
+    if v not in fnstarts and v not in cand:
+        refs.setdefault(v, set()).add(('manual', 0))
+        cand.append(v)
+cand.sort()
 print(f'{len(refs)} referenced code addresses; {len(cand)} entry-like and not function starts', file=sys.stderr)
 lines = []
 for v in cand:
