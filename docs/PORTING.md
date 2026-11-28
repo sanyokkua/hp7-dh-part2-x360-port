@@ -287,3 +287,16 @@ Found:
   (`settings_offered_test` checks it).
 - `SB_HAS_RELEASES` is 1 (`runtime/game/game_info.h`, `game_identity_test`), as in DH1: Check for Updates is shown.
   Until the first GitHub release it answers with the 404 message above; after it, it works as in the other ports.
+
+## 10. Release 0.1.0 checks (2026-11-28)
+
+- `tools/make_dmg.sh`: DMG 12 MB, LGPL source archive 11 MB; kit 102 objects, 70 recompiled sources;
+  `dmg_no_game_code: PASS` (720 files, 1024 code windows). Took 3 min (deps built first with
+  `scripts/macos/build_deps.sh build/deps`, never copied from another port).
+- Clean install from the mounted DMG with the ISO (`HP7B_NO_UI=1`, throwaway HOME): 118 s on an M1 Pro while another
+  build ran; app 68 MB, game files 5.1 GB. The installed app passes `tools/smoke.sh 60` and `check_app.py`.
+- `tools/publish_check.sh`: PASS.
+- Stub soak: 5 min of Hogsmeade combat with `NFSMW_STUB_CONTINUE=0` (an unimplemented import ends the game): none hit.
+  Quit Game (overlay, Quit in the prompt): exit 0, settings saved.
+- Screenshots (`docs/screenshots/`): the game's presented frames at 2x (`NFSMW_CHECK_PRESENT_SEC`), no overlay.
+- Rebuild the DMG from the release commit before publishing (the one above is from a5d0614).
