@@ -1,6 +1,8 @@
 // SpeedBreaker runtime. GPL-3.0-or-later (see COPYING).
 //
-// Cutscene skip for Deathly Hallows - Part 1. The game's story cutscenes are VP6 movies (HD/*.vp6) that its
+// Cutscene skip. TODO(DH2): written for DH1, whose cutscenes are VP6 files (.vp6). DH2's movies are WMV through
+// XMV in hd/ and pal/, so no path matches and the skip stays off until its file names are known (and the
+// test names). DH1's: the game's story cutscenes are VP6 movies (HD/*.vp6) that its
 // own player streams from disc in 512 KB reads; no button ends one (A, B, X, Y, Start and Back were pressed for
 // the whole 77 s of DLA1_0 with no effect). A press of Start or Back during one makes the file layer
 // (kernel/imports_file.cpp) answer the player's next read with end of file: the player ends the movie the way it

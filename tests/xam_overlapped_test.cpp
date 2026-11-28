@@ -1,7 +1,7 @@
 // Every XAM export that takes an XOVERLAPPED completes it. On the console a
 // XAM call given an XOVERLAPPED returns ERROR_IO_PENDING and reports its
 // result through the overlapped (its event, its completion routine). Games
-// rely on that: Deathly Hallows - Part 1's save loader (sub_8215A1C0) asks
+// rely on that: Deathly Hallows - Part 1's save loader (sub_8215A1C0, a DH1 address: TODO(DH2) re-find by fingerprint) asks
 // XamContentGetCreator with an overlapped and treats any return but
 // ERROR_IO_PENDING, even success, as a failed load. The runtime's version
 // returned 0 and ignored the overlapped, so every Continue and every

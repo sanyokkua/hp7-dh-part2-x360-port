@@ -54,7 +54,8 @@ uint32_t XamGetSystemVersion()
 }
 
 // With an XOVERLAPPED, XAM completes it and the call returns ERROR_IO_PENDING
-// (as Xenia). Games check for that: DH1's save loader (sub_8215A1C0) treats
+// (as Xenia). Games check for that: DH1's save loader (sub_8215A1C0, a DH1 address: TODO(DH2) re-find by fingerprint; the
+// behaviour here is generic and harmless) treats
 // any other return, even success, as a failed load ("Load Failed. The save
 // file appears to be damaged") and never reads the file.
 static uint32_t CompleteXamCall(XXOVERLAPPED* overlapped, uint32_t result)

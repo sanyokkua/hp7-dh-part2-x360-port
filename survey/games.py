@@ -187,18 +187,20 @@ GAMES = {
             0x82524DD8: 0x8,
         },
     ),
-    # Harry Potter and the Deathly Hallows - Part 1 (Xbox 360, USA; title 454108F9),
-    # default.xex SHA-256 6501874d... (EA Bright Light engine, VS2010, XDK 11775).
-    # Sections from game-hp7/survey/xexsurvey.txt.
-    'hp7': dict(
-        config='config/hp7/hp7.toml',
-        switch_tables='config/hp7/switch_tables.toml',
-        switch_tables_inline='config/hp7/switch_tables_inline.toml',
-        survey='game-hp7/survey',
-        ppc='ppc-hp7',
-        text=(0x820C0000, 0x823B4244),
-        pdata=(0x820A3A00, 0x820B5008),
-        data=[(0x82000400, 0x820A38AC), (0x823C0000, 0x825612D8)],
+    # Harry Potter and the Deathly Hallows - Part 2 (Xbox 360, USA; title 45410955),
+    # default.xex SHA-256 885309ad... (EA Bright Light engine, XDK 2.0.20500).
+    # TODO(DH2): text, pdata and data are None until game-hp7b/survey/xexsurvey.txt
+    # exists (DH1's were 0x820C0000-0x823B4244 and so on: wrong for this xex). The
+    # survey scripts fail on None, loudly, instead of reading the wrong ranges.
+    'hp7b': dict(
+        config='config/hp7b/hp7b.toml',
+        switch_tables='config/hp7b/switch_tables.toml',
+        switch_tables_inline='config/hp7b/switch_tables_inline.toml',
+        survey='game-hp7b/survey',
+        ppc='ppc-hp7b',
+        text=None,
+        pdata=None,
+        data=None,
         drop=set(),
         add=[],
         manual_bounds={},

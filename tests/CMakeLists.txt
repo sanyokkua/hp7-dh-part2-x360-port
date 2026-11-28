@@ -2,9 +2,9 @@
 # each file's header says to build it by hand: -O2 with assertions on, no
 # -march. Run them with ctest from the build folder. None needs game files;
 # write_watch_test and vmem_host_pages_test need the build's generated code
-# (ppc_config.h, generated from your own XEX): ppc-hp7/.
+# (ppc_config.h, generated from your own XEX): ppc-hp7b/.
 set(ROOT ${CMAKE_CURRENT_SOURCE_DIR}/..)
-set(GAME_PPC ${ROOT}/ppc-hp7)
+set(GAME_PPC ${ROOT}/ppc-hp7b)
 set(RT ${ROOT}/runtime)
 find_package(Threads REQUIRED)
 
@@ -105,11 +105,6 @@ sb_test(scaler_test ARGS ${RT}/gpu/renderer.cpp)
 sb_test(game_region_test ARGS ${RT}/kernel/imports_unleashed.cpp)
 # Cutscene skip (game/movie_skip.h): which movies, and when a Start or Back press ends one.
 sb_test(movie_skip_test)
-# DH1's Gameplay Frame Rate (game/hp7/frame_time_rule.h, header only): the
-# game's present interval TWO becomes ONE for 60 fps unless a VP6 movie plays
-# (and at Frame Rate 30), other intervals stay; frame_time.cpp is read to
-# check it hooks the packet, the clock update and the movie player.
-sb_test(hp7_frame_time_test ARGS ${RT}/game/hp7/frame_time.cpp)
 # Predicated tiling drawn untiled (gpu/tile_predicate.h, header only): a draw
 # whose bin mask is only a later tile's runs in tile 0 (Half-Blood Prince's
 # right-half objects went missing); command_processor.cpp and renderer.cpp
@@ -289,7 +284,7 @@ sb_test(known_editions_test SOURCES ${RT}/install/manifest.cpp ARGS ${RT}/instal
 sb_test(gpu_wait_backoff_test)
 # The game's Smooth Motion stub defines every function game/hfr.h declares (a
 # Linux build of NFS: Carbon didn't link without it).
-sb_test(hfr_stub_test ARGS ${RT}/game/hfr.h ${RT}/game/hp7/game_stubs.cpp)
+sb_test(hfr_stub_test ARGS ${RT}/game/hfr.h ${RT}/game/hp7b/game_stubs.cpp)
 sb_test(hfr_schedule_test)
 sb_test(hfr_grid_test)
 sb_test(guest_time_test SOURCES ${RT}/cpu/guest_time.cpp)
