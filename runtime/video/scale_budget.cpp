@@ -112,4 +112,11 @@ namespace video
                 halvesY = lower(halvesY);
         }
     }
+
+    uint32_t Hp7bScaleBudget(uint32_t budget, int32_t gameplayFps)
+    {
+        if (gameplayFps < 60)
+            return budget;
+        return budget > 4 ? 4u : 1u;
+    }
 }

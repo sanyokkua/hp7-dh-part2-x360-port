@@ -62,4 +62,13 @@ namespace video
     // 1x; the larger axis first, x on a tie, as AutoRenderScale does) until
     // halvesX x halvesY is within `quarters` (never below 1x1).
     void AutoRenderScaleHalves(uint32_t regionW, uint32_t regionH, uint32_t quarters, uint32_t& halvesX, uint32_t& halvesY);
+
+    // Deathly Hallows Part 2 (SB_GAME=hp7b): Auto's budget (host pixels per
+    // guest pixel, the runtime's `budget` from its GPU class) at the
+    // Gameplay Frame Rate setting `gameplayFps`. At 60 the scene's GPU time
+    // decides it: an M1 Pro holds 60 at 1x (12-12.7 ms a frame) but not at
+    // 1.5x (17.4-18.3 ms) or 2x (20.7-21.9 ms) (docs/PORTING.md §8), so an
+    // integrated GPU gets 1x1 and a Max/Ultra or discrete one at most 2x2;
+    // at 30 (33 ms a frame) the budget is the runtime's.
+    uint32_t Hp7bScaleBudget(uint32_t budget, int32_t gameplayFps);
 }

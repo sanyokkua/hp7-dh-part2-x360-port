@@ -390,7 +390,7 @@ namespace settings
               .env = "NFSMW_TEXTURE_MIPS", .defaultValue = 1 },
             { .id = Id::InternalResolution, .category = Category::Graphics, .type = Type::Enum, .apply = Apply::Live,
               .table = "video", .key = "internal_resolution", .label = "Internal Resolution",
-              .description = "How many pixels the game draws: 1x is the Xbox 360's 720p; more is sharper and costs GPU time. Auto: enough for the window, up to 2x on a Mac's built-in GPU. Applies immediately.",
+              .description = "How many pixels the game draws: 1x is the Xbox 360's 720p; more is sharper and costs GPU time. Auto: enough for the window, up to 2x on a Mac's built-in GPU at 30 fps and 1x at 60 fps (2x at 60 on an M3-or-later Max or Ultra). Applies immediately.",
               .env = "NFSMW_RESOLUTION", .defaultValue = kResolutionAuto, .entries = kResolutionEntries },
             { .id = Id::ShadowResolution, .category = Category::Graphics, .type = Type::Enum, .apply = Apply::Live,
               .hidden = kShadowResolutionHidden, .forced = kShadowResolutionHidden,

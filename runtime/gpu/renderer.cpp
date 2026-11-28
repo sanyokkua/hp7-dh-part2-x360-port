@@ -2462,6 +2462,17 @@ namespace gpu::renderer
         // one. Carbon's Auto picks half steps
         // (video::AutoRenderScaleHalves: 1.5x1.5 on an integrated GPU), its
         // native rows or columns within its own budget (NativeAutoHalves).
+        // Auto's budget now: DH2 lowers it at the 60 fps setting
+        // (video::Hp7bScaleBudget), and follows the setting live.
+        uint32_t AutoBudget()
+        {
+#if defined(SB_GAME_HP7B)
+            return video::Hp7bScaleBudget(s_scaleBudget, settings::GetInt(settings::Id::GameplayFrameRate));
+#else
+            return s_scaleBudget;
+#endif
+        }
+
         gpu::RenderScale WantedRenderScale(int32_t setting, uint32_t regionW, uint32_t regionH)
         {
             if (setting > 0)
@@ -2486,14 +2497,14 @@ namespace gpu::renderer
             // Motion on, a 60 Hz screen draws none).
             if (hfr::Enabled() && video::HfrOffered())
             {
-                video::AutoRenderScale(regionW, regionH, std::max(1u, s_scaleBudget / 2), sx, sy);
+                video::AutoRenderScale(regionW, regionH, std::max(1u, AutoBudget() / 2), sx, sy);
                 sx = sy = std::min(sx, sy);
                 return gpu::RenderScale::Whole(sx, sy);
             }
-            video::AutoRenderScale(regionW, regionH, s_scaleBudget, sx, sy);
+            video::AutoRenderScale(regionW, regionH, AutoBudget(), sx, sy);
             // A Vert+ or Hor+ picture's own rows or columns at that scale,
             // within the budget too (video::NativeAuto: the Deck's 1x10/9).
-            return s_nativeShape ? video::NativeAuto(sx, sy, regionW, regionH, s_scaleBudget) : gpu::RenderScale::Whole(sx, sy);
+            return s_nativeShape ? video::NativeAuto(sx, sy, regionW, regionH, AutoBudget()) : gpu::RenderScale::Whole(sx, sy);
         }
 
         std::string ScaleReason(int32_t setting, uint32_t regionW, uint32_t regionH)
@@ -2511,7 +2522,7 @@ namespace gpu::renderer
             {
                 uint32_t sx = 1, sy = 1;
                 const bool hfrAuto = hfr::Enabled() && video::HfrOffered();
-                video::AutoRenderScale(regionW, regionH, hfrAuto ? std::max(1u, s_scaleBudget / 2) : s_scaleBudget, sx, sy);
+                video::AutoRenderScale(regionW, regionH, hfrAuto ? std::max(1u, AutoBudget() / 2) : AutoBudget(), sx, sy);
                 if (hfrAuto)
                     sx = sy = std::min(sx, sy);
                 plain = gpu::RenderScale::Whole(sx, sy);
@@ -2520,8 +2531,9 @@ namespace gpu::renderer
             const char* native = want == plain ? "" : !(want.y == plain.y) ? ", the picture's own rows" : ", the picture's own columns";
             if (setting > 0)
                 return std::format("setting{}{}", native, *native ? std::format(" for a {}x{} picture", regionW, regionH) : "");
-            return std::format("auto for a {}x{} picture{}{}", regionW, regionH, native,
-                               hfr::Enabled() && video::HfrOffered() ? ", half the budget for Smooth Motion's two pictures a step" : "");
+            return std::format("auto for a {}x{} picture{}{}{}", regionW, regionH, native,
+                               hfr::Enabled() && video::HfrOffered() ? ", half the budget for Smooth Motion's two pictures a step" : "",
+                               AutoBudget() < s_scaleBudget ? std::format(", at most {} host pixel(s) per guest pixel for the 60 fps setting", AutoBudget()) : "");
         }
 
         void ReadRenderScale(const VkPhysicalDeviceProperties& props)

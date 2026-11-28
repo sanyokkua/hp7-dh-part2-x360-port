@@ -196,6 +196,7 @@ sb_test(scale_budget_test SOURCES ${RT}/video/scale_budget.cpp ${RT}/video/pictu
 # NFS: Carbon's Auto: its smaller budget by class of GPU and the half steps
 # (1.5x1.5 on an integrated GPU) it picks (video/scale_budget.cpp).
 sb_test(carbon_scale_test SOURCES ${RT}/video/scale_budget.cpp ${RT}/video/picture_fit.cpp)
+sb_test(hp7b_scale_test SOURCES ${RT}/video/scale_budget.cpp ${RT}/video/picture_fit.cpp)
 # Settings > Display > Brightness's curve and the 360's display gamma ramp
 # (video/display_tone.h, video/display_gamma.h: the DC_LUT_* registers as
 # Direct3D writes them), header only; presenter.cpp is read to check the
