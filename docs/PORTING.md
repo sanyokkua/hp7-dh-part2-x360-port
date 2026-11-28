@@ -175,7 +175,7 @@ little each):
 | Depth/normal pre-pass | 1.2 | 1.7 | 304 draws |
 | Barriers and sync before passes | 1.3 | 1.5 | the "+ before" of each pass |
 | Shadow: cascade resolves, slot fills, map load | 0.3 | 1.4 | 3 depth resolves into the 3072x1024 map (0.37 ms each at 2x), 1484 fresh scaled slots filled (0.18), the map untiled from the pool (0.13) |
-| Other scene passes | 0.4 | 1.2 | sky, alpha, particles, a 4-draw pass, a quarter-res pass |
+| Other scene passes | 0.7 | 1.5 | sky, alpha, particles, a 4-draw pass, a quarter-res pass and its resolves |
 | Bloom chain | 0.8 | 0.8 | 288x180 / 144x90 / 72x45 passes, each a resolve: mostly barrier latency |
 | Draw clears (scene + shadow) | 0.4 | 1.0 | each clear is two one-draw passes, see below |
 | Full-screen shadow/light pass | 0.1 | 0.3 | `ps_fc3a48c5b508f555` |
