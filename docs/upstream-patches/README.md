@@ -59,6 +59,7 @@ applied in order:
 | 0018 | DH1 port | `bdz`/`bdnz`/`bdzf`/`bdnzf`/`bdnzt` to an address outside the function: a conditional tail call, not a `goto` to a missing label |
 | 0019 | DH1 port | `bdzlr`/`bdnzlr` do not end a function (the CRT `memset` was cut short) |
 | 0020 | DH1 port | `cache_registers`: the guest registers as locals, stored back to `ctx` around calls and returns, and the GPR/FPR save/restore helpers inline; `tso_exempt`: functions with plain guest accesses under `SB_GUEST_TSO` (`runtime/cpu/guest_tso.h`). Speed only: the same values |
+| 0021 | DH2 port | `ldux`, `stbux`, `stdux` (update forms, as `lwzux`/`stwux`), `vpkshss128`, `vpkswus128`, `vpkuhus128` (the code of `vpkshss`, `vpkswus`, `vpkuhus`); DH2's 89 "unrecognized instruction" FATALs |
 
 `scripts/setup_tools.sh` copies it to `tools/XenonRecomp` and builds it for development; `tools/make_dmg.sh` builds the
 kit's copy with Apple's clang. Patches 0012-0014 are general fixes, candidates for the NFS ports and for upstream.

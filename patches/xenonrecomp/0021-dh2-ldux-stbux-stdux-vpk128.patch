@@ -1,0 +1,78 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: SpeedBreaker <noreply@localhost>
+Date: Sat, 28 Nov 2026 15:00:00 +0100
+Subject: [PATCH] DH2 instructions: ldux, stbux, stdux, vpkshss128, vpkswus128, vpkuhus128
+
+- HP: Deathly Hallows - Part 2 uses 6 instructions XenonRecomp stopped on
+  as unrecognized (89 fatal problems: stdux 28, ldux 22, stbux 20,
+  vpkswus128 12, vpkuhus128 6, vpkshss128 1).
+- ldux, stbux, stdux: EA = rA + rB, access, rA = EA, as lwzux/stwux and
+  patch 0017's update forms do (plain PPC_LOAD/PPC_STORE, no MMIO store,
+  as every update form here).
+- vpkshss128, vpkswus128, vpkuhus128: the same code as vpkshss, vpkswus,
+  vpkuhus; the decoder gives the VMX128 forms the same vD, vA, vB operands
+  (as vpkshus128 and vpkswss128 already share theirs).
+- Tests: tests/instr/dh2_*.s (tests/gen_instr_tests.py).
+---
+ XenonRecomp/recompiler.cpp | 21 +++++++++++++++++++++
+ 1 file changed, 21 insertions(+)
+
+--- a/XenonRecomp/recompiler.cpp
++++ b/XenonRecomp/recompiler.cpp
+@@ -1198,6 +1198,12 @@
+         println("\t{}.u32 = {};", r(insn.operands[2]), ea());
+         break;
+ 
++    case PPC_INST_LDUX:
++        println("\t{} = {}.u32 + {}.u32;", ea(), r(insn.operands[1]), r(insn.operands[2]));
++        println("\t{}.u64 = PPC_LOAD_U64({});", r(insn.operands[0]), ea());
++        println("\t{}.u32 = {};", r(insn.operands[1]), ea());
++        break;
++
+     case PPC_INST_LDX:
+         print("\t{}.u64 = PPC_LOAD_U64(", r(insn.operands[0]));
+         if (insn.operands[1] != 0)
+@@ -1688,6 +1694,12 @@
+         println("\t{}.u32 = {};", r(insn.operands[2]), ea());
+         break;
+ 
++    case PPC_INST_STBUX:
++        println("\t{} = {}.u32 + {}.u32;", ea(), r(insn.operands[1]), r(insn.operands[2]));
++        println("\tPPC_STORE_U8({}, {}.u8);", ea(), r(insn.operands[0]));
++        println("\t{}.u32 = {};", r(insn.operands[1]), ea());
++        break;
++
+     case PPC_INST_STBX:
+         print("{}", mmioStore() ? "\tPPC_MM_STORE_U8(" : "\tPPC_STORE_U8(");
+         if (insn.operands[1] != 0)
+@@ -1718,6 +1730,12 @@
+         println("\t{}.u32 = {};", r(insn.operands[2]), ea());
+         break;
+ 
++    case PPC_INST_STDUX:
++        println("\t{} = {}.u32 + {}.u32;", ea(), r(insn.operands[1]), r(insn.operands[2]));
++        println("\tPPC_STORE_U64({}, {}.u64);", ea(), r(insn.operands[0]));
++        println("\t{}.u32 = {};", r(insn.operands[1]), ea());
++        break;
++
+     case PPC_INST_STDX:
+         print("{}", mmioStore() ? "\tPPC_MM_STORE_U64(" : "\tPPC_STORE_U64(");
+         if (insn.operands[1] != 0)
+@@ -2396,14 +2414,17 @@
+         break;
+ 
+     case PPC_INST_VPKSWUS:
++    case PPC_INST_VPKSWUS128:
+         println("\tsimde_mm_store_si128((simde__m128i*){}.u16, simde_mm_packus_epi32(simde_mm_load_si128((simde__m128i*){}.s32), simde_mm_load_si128((simde__m128i*){}.s32)));", v(insn.operands[0]), v(insn.operands[2]), v(insn.operands[1]));
+         break;
+ 
+     case PPC_INST_VPKSHSS:
++    case PPC_INST_VPKSHSS128:
+         println("\tsimde_mm_store_si128((simde__m128i*){}.s8, simde_mm_packs_epi16(simde_mm_load_si128((simde__m128i*){}.s16), simde_mm_load_si128((simde__m128i*){}.s16)));", v(insn.operands[0]), v(insn.operands[2]), v(insn.operands[1]));
+         break;
+ 
+     case PPC_INST_VPKUHUS:
++    case PPC_INST_VPKUHUS128:
+         // Unsigned in, unsigned out: clamp to 0xFF first, since packus treats input as signed.
+         println("\tsimde_mm_store_si128((simde__m128i*){}.u8, simde_mm_packus_epi16(simde_mm_min_epu16(simde_mm_load_si128((simde__m128i*){}.u16), simde_mm_set1_epi16(0xFF)), simde_mm_min_epu16(simde_mm_load_si128((simde__m128i*){}.u16), simde_mm_set1_epi16(0xFF))));", v(insn.operands[0]), v(insn.operands[2]), v(insn.operands[1]));
+         break;

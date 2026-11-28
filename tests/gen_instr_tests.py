@@ -5,7 +5,7 @@ Expected values come from an independent Python model of the PowerPC
 semantics (big-endian element order, as written in the tests), never from the
 recompiler, so a codegen bug can't agree with itself.
 
-    python3 tests/gen_instr_tests.py     # writes tests/instr/nfsmw_*.s, carbon_*.s, prostreet_*.s, hbp_*.s, dh1_*.s
+    python3 tests/gen_instr_tests.py     # writes tests/instr/nfsmw_*.s, carbon_*.s, prostreet_*.s, hbp_*.s, dh1_*.s, dh2_*.s
 
 nfsmw_*: instructions Most Wanted needed; carbon_*: those NFS: Carbon added
 (XenonRecomp patch 0009); prostreet_*: those NFS: ProStreet added (patch 0010). Each set has its own random stream, so adding one
@@ -597,10 +597,97 @@ def dh1_tests():
     write('lvehx', tests, 'dh1')
 
 
+def dh2_tests():
+    """Instructions Deathly Hallows - Part 2 added (XenonRecomp patch 0021):
+    ldux, stbux, stdux, vpkshss128, vpkswus128, vpkuhus128. Its own random
+    stream, as carbon_tests()."""
+    drng = random.Random(0xD72)
+    M32, M64 = (1 << 32) - 1, (1 << 64) - 1
+
+    def mem(tag, addr, data):
+        return f'  #_ {tag} {addr:08X} ' + ' '.join(f'{c:02X}' for c in data) + '\n'
+
+    # Update forms, x-form: EA = rA + rB (32-bit wrap), rA = EA. rA is r4
+    # (never 0, never rD/rS), rB is r5.
+    cases = [(0x4000, 0x10), (0x4010, -8 & M64), (0x4008, 0), (0x4020, 0x18)]
+
+    # ldux: the doubleword at EA into r3 (all ones before).
+    tests = []
+    for base, off in cases:
+        ea = (base + off) & M32
+        raw = bytes([drng.getrandbits(8) | 0x80]) + bytes(drng.getrandbits(8) for _ in range(7))
+        tests.append(
+            '  #_ REGISTER_IN r3 0xFFFFFFFFFFFFFFFF\n'
+            f'  #_ REGISTER_IN r4 {hex64(base)}\n'
+            f'  #_ REGISTER_IN r5 {hex64(off)}\n'
+            + mem('MEMORY_IN', ea, raw) +
+            '  ldux r3, r4, r5\n'
+            '  blr\n'
+            f'  #_ REGISTER_OUT r3 0x{int.from_bytes(raw, "big"):X}\n'
+            f'  #_ REGISTER_OUT r4 {hex64(ea)}\n'
+            f'  #_ REGISTER_OUT r5 {hex64(off)}\n')
+    write('ldux', tests, 'dh2')
+
+    # stbux / stdux: the low byte / all of rS at EA; rS unchanged. The bytes
+    # around a stbux are preset and must stay.
+    for name, size in (('stbux', 1), ('stdux', 8)):
+        tests = []
+        for base, off in cases:
+            ea = (base + off) & M32
+            rs = drng.getrandbits(64)
+            around = bytes(drng.getrandbits(8) for _ in range(10))
+            stored = (rs & ((1 << (size * 8)) - 1)).to_bytes(size, 'big')
+            tests.append(
+                f'  #_ REGISTER_IN r3 {hex64(rs)}\n'
+                f'  #_ REGISTER_IN r4 {hex64(base)}\n'
+                f'  #_ REGISTER_IN r5 {hex64(off)}\n'
+                + mem('MEMORY_IN', ea - 1, around[:size + 2]) +
+                f'  {name} r3, r4, r5\n'
+                '  blr\n'
+                f'  #_ REGISTER_OUT r3 {hex64(rs)}\n'
+                f'  #_ REGISTER_OUT r4 {hex64(ea)}\n'
+                + mem('MEMORY_OUT', ea - 1, around[:1] + stored + around[size + 1:size + 2]))
+        write(name, tests, 'dh2')
+
+    # The VMX128 packs: the same as vpkshss, vpkswus, vpkuhus (vD = sat(vA)
+    # then sat(vB)). Written as words (llvm-mc has no VMX128): VX128(5, xop)
+    # with every register below 32. Inputs: random, edge values, and vectors
+    # all above / all below the output range (every element saturates).
+    def rvec(size):
+        n, bits = 16 // size, size * 8
+        edges = [0, 1, (1 << bits) - 1, 1 << (bits - 1), (1 << (bits - 1)) - 1,
+                 0x7F, 0x80, 0xFF, 0x100, 0xFF80, 0x7FFF, 0x8000, 0xFFFF, 0x10000]
+        vals = [drng.choice(edges) & ((1 << bits) - 1) if drng.random() < 0.5 else drng.getrandbits(bits)
+                for _ in range(n)]
+        return pack(vals, size, False)
+
+    for name, xop, model, size in (('vpkshss128', 512, pack_op(2, True, True), 2),
+                                   ('vpkswus128', 704, pack_op(4, True, False), 4),
+                                   ('vpkuhus128', 832, pack_op(2, False, False), 2)):
+        word = (5 << 26) | (3 << 21) | (4 << 16) | (5 << 11) | xop
+        n, bits = 16 // size, size * 8
+        hi = pack([(1 << (bits - 1)) - 1] * n, size, False)   # signed max
+        lo = pack([1 << (bits - 1)] * n, size, False)         # signed min / unsigned big
+        ones = pack([(1 << bits) - 1] * n, size, False)       # -1 / unsigned max
+        cases_v = [(rvec(size), rvec(size)) for _ in range(8)] + [(hi, lo), (lo, ones), (ones, hi)]
+        tests = []
+        for a, b in cases_v:
+            d = model(a, b)
+            tests.append(
+                f'  #_ REGISTER_IN v4 {vec(a)}\n'
+                f'  #_ REGISTER_IN v5 {vec(b)}\n'
+                f'  .long 0x{word:08X}  # {name} v3, v4, v5\n'
+                '  blr\n'
+                f'  #_ REGISTER_OUT v3 {vec(d)}\n'
+                f'  #_ REGISTER_OUT v4 {vec(a)}\n'
+                f'  #_ REGISTER_OUT v5 {vec(b)}\n')
+        write(name, tests, 'dh2')
+
+
 def main():
     os.makedirs(OUT, exist_ok=True)
     for f in os.listdir(OUT):
-        if f.startswith(('nfsmw_', 'carbon_', 'prostreet_', 'hbp_', 'dh1_')):
+        if f.startswith(('nfsmw_', 'carbon_', 'prostreet_', 'hbp_', 'dh1_', 'dh2_')):
             os.remove(os.path.join(OUT, f))
 
     for name, (model, size) in VECTOR_BINOPS.items():
@@ -728,8 +815,9 @@ def main():
     prostreet_tests()
     hbp_tests()
     dh1_tests()
+    dh2_tests()
 
-    print('wrote', sorted(f for f in os.listdir(OUT) if f.startswith(('nfsmw_', 'carbon_', 'prostreet_', 'hbp_', 'dh1_'))))
+    print('wrote', sorted(f for f in os.listdir(OUT) if f.startswith(('nfsmw_', 'carbon_', 'prostreet_', 'hbp_', 'dh1_', 'dh2_'))))
 
 
 if __name__ == '__main__':

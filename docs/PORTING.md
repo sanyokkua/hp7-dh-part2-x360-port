@@ -58,3 +58,18 @@ Placeholder, to be filled as the survey is done.
 - Extract the disc into `game-hp7b/files` (see DH1's log §1 for the `extract-xiso` command).
 - Next: `tools/xexsurvey` on the xex (sections, imports, CRT helpers), then `scripts/gen_install_manifest.py` and
   `scripts/gen_import_stubs.py`, then the switch tables and `scripts/recomp_hp7b.sh`.
+
+## 2. Recompile
+
+- XenonRecomp patch **0021**: DH2's first recompile (`scripts/recomp_hp7b.sh`) left 89 FATALs, all "unrecognized
+  instruction": `stdux` 28, `ldux` 22, `stbux` 20, `vpkswus128` 12, `vpkuhus128` 6, `vpkshss128` 1.
+  - `ldux`, `stbux`, `stdux`: update forms like `lwzux`/`stwux` and patch 0017's (EA = rA + rB, access, rA = EA;
+    plain `PPC_LOAD`/`PPC_STORE`, as every update form).
+  - `vpkshss128`, `vpkswus128`, `vpkuhus128`: the code of `vpkshss`, `vpkswus`, `vpkuhus` (same vD, vA, vB operands
+    in the decoder, as `vpkshus128`/`vpkswss128`).
+  - Tests: `tests/instr/dh2_*.s` (45 tests from `tests/gen_instr_tests.py`, saturation edges included);
+    `tests/run_instr_tests.sh`: 617 tests, 0 failures, both default and `cache_registers`.
+  - After it: 0 FATALs and 0 `// ERROR` lines in `ppc-hp7b/`. DH1's `ppc-hp7/` recompiled with the new
+    XenonRecomp is byte-identical (DH1 uses none of the six).
+- `tools/XenonRecomp/build` came with the import as a copy of DH1's and pointed at DH1's folders (its
+  `CMakeCache.txt`); it was deleted and configured again here, as `scripts/setup_tools.sh` does.
