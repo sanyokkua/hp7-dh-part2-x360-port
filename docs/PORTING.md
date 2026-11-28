@@ -116,7 +116,8 @@ The game clock (`sub_821CC870`, dt at +72) is measured, and DH2 clamps a frame's
 
 - Movies: the XMV player's render call `sub_823C2BD8` marks a movie as playing. Unlike DH1's VP6 player, XMV waits for
   each frame's time itself (`Sleep(ms - 5)` from its audio clock), so the rule is not needed for speed; it keeps the console's
-  cadence. The title's background is a movie (`LogosLoop.wmv`), so the title runs at 30; the main menu and the levels at 60.
+  cadence. The title's and the main menu's backgrounds are movies (`LogosLoop.wmv`, then the menu's), so they run at 30;
+  the levels at 60 (as the setting's description says).
 - Measured: logos and autosave notice 60.0 fps; Gringotts at 1x 31-37 fps and at Auto (2x) 23-24 fps at the game's 30,
   GPU-bound (GPU 22.4 ms at 1x, 37.6 ms at 2x) — **while another session ran the OotP port and builds on the same Mac**.
   Not a valid number yet; remeasure idle.
