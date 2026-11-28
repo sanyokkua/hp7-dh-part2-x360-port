@@ -243,3 +243,48 @@ GPUs (M-series Max/Ultra) are unmeasured.
 - The bloom chain (~0.8 ms): eight tiny passes, each followed by a resolve and a barrier; mostly latency.
 - HDR output at the display's size (~1.25 ms, above): a composite that scales the picture itself would drop the
   offscreen scene target.
+
+## 9. Overlay audit (2026-11-28)
+
+Every row the overlay shows on a Mac, on the dev build (M1 Pro, built-in 120 Hz screen, 2560x1440 window), from the
+owner's Hogsmeade save (Continue, gameplay from ~53 s). Rows were changed live through the overlay (`NFSMW_UI_KEYS`: F1,
+arrows, Return, E for the next page, Shot) or by environment variable at launch. The game is paused under the menu, so
+shots in one menu visit differ only by the setting: luma and PSNR are over the 400-pixel strip left of the panel (two
+baseline shots of the same visit: identical, PSNR inf). Fps from the `[perf]` line within one run.
+
+| Row | How verified | Evidence | Verdict |
+|---|---|---|---|
+| Fullscreen | `NFSMW_FULLSCREEN=1` | `screen 1728x1117 (fullscreen)`, swapchain 3456x2104 against 2560x1440 | works |
+| V-Sync | `NFSMW_VSYNC=0` | `present mode IMMEDIATE (V-Sync off)` against `FIFO (V-Sync on)` | works |
+| Gameplay Frame Rate | live 60 -> 30 -> 60 in Hogsmeade; restart at "30" | one run: 60.0 fps (GPU 12.8 ms, world 120 frames, 0 with 2+ steps) -> 30.0 fps (GPU 21.6 ms, 120 of 120 with 2 steps) -> 60.0 fps again. At "30" from launch: 30.0 fps in play. The menu's background movie at "60": 30.0 fps (`movie playing: the game's own interval`) | works |
+| Internal Resolution (Auto) | follows Gameplay Frame Rate live (commit cbc56b9) | 60 -> 30: `internal resolution 1x1 -> 2x2 (2560x1440, auto ...)`; 30 -> 60: `2x2 -> 1x1 (... at most 1 host pixel(s) per guest pixel for the 60 fps setting)`; launch at "30": 2x2 | works |
+| Internal Resolution (fixed) | live Auto -> 1x -> 1.5x -> 1x -> Auto | `1x1 -> 1.5x1.5 (1920x1080, setting)`, `upscaling: bicubic, 1728x1080 -> 2560x1440`; PSNR 37.2 dB at 1.5x | works |
+| Brightness | live 0 -> +5 -> 0 | luma 53.8 -> 80.5 (PSNR 19.5 dB) | works |
+| Xbox 360 Display Gamma | live On -> Off -> On | luma 53.8 -> 58.3 (PSNR 34.7 dB); tone line `the game's ramp #1` | works |
+| HDR Output | `NFSMW_HDR=1` | `HDR: Auto chose Extended Linear (potential headroom 16.00)`, `swapchain: HDR (R16G16B16A16_SFLOAT, extended linear sRGB, up to 1.00x)` | works (needs an EDR display with headroom) |
+| HDR Strength | `NFSMW_HDR_STRENGTH=4x` | read by the presenter (peak = min(headroom, strength)); the display gave 1.00x headroom, so no visible change | kept, unproven on this screen |
+| Anti-Aliasing | live Off | PSNR 42.0 dB | works |
+| Upscaling | live Bilinear | `upscaling: bilinear, 1152x720 -> 2560x1440`; PSNR 45.8 dB | works |
+| Sharpening | live 0.30 -> 0.65 | PSNR 55.5 dB (1x picture enlarged 2.2x) | works |
+| Anisotropic Filtering | live Auto -> Off | PSNR 40.7 dB; boot `anisotropic filtering: 4x` for Auto | works |
+| Mipmaps | live Off -> On | `mipmaps off: 395 textures dropped`; PSNR 36.7 dB | works |
+| Master Volume | live 100 -> 80 -> 100 % | `[audio] gain 0.6400 (volume 80%)` ... `gain 1.0000` | works |
+| Mute | live On, Off | `gain 0.0000 (volume 80%, muted)`, then `gain 0.6400` | works |
+| Mute in Background | live On, then `FocusLost` / `FocusGained` | `gain 0.0000 (volume 100%, muted in the background)`, `gain 1.0000` on focus | works |
+| Stick Deadzone | `NFSMW_VIRTUAL_PAD` (the device path) | 0.08: LX 0.05 -> game 0, 0.20 -> 4273; 0.25: 0.20 -> 0, 0.40 -> 6553 | works |
+| Trigger Deadzone | `NFSMW_VIRTUAL_PAD` | 0.02: RT 0.01 -> 0, 0.10 -> 21; 0.15: 0.10 -> 0, 0.30 -> 45 | works |
+| Vibration | virtual pad, RT held (casting) in Hogsmeade; live Off | DH2 calls `XamInputSetState` per cast: `rumble: game low 8550, high 17925; Vibration on` and the SDL pad gets `rumble low 8550, high 17925`; after Off: `Vibration off (the controller gets 0)`, the pad gets nothing | works; a real pad's motors not tried |
+| Controls (24 rows, 2 keys each) | live: Right Trigger set to G, then reset (Delete) | `keys.right_trigger space -> g`, `g -> space`; the key map is unit tested (`key_map_test`, `key_names_test`). Scripted key events don't change SDL's keyboard state, so the game reading the new key needs a person | kept, not run live |
+| Performance Overlay | live On, menu closed | box top left: `60 fps 16.7 ms`, CPU render 5.5 ms, GPU 10.6 ms, 1717 draws | works |
+| Save Bug Report | live | `[bugreport] saved .../hp7-dh2-bug-report-v0.1.0-...zip (5 files, 3.1 MB)`: README, system.txt (the settings in effect), settings.toml (as saved), the log, a screenshot. No Desktop in the test HOME, so it went to the player folder | works |
+| Check for Updates | live, `NFSMW_UPDATE_URL` = a canned GitHub 404 | dialog "Couldn't check for updates: GitHub found no release of Harry Potter and the Deathly Hallows - Part 2 (HTTP 404)"; `[update] check failed: HTTP 404`. Checks only when pressed | works (see below) |
+
+Hidden already (unchanged): Frame Rate, Language, Smooth Motion, Cooler Colors, Shadow Resolution, Aspect Ratio, HDR
+Format, HDR Paper White, Asynchronous Shaders, Screen Resolution (iOS only), the wheel page.
+
+Found:
+- Gameplay Frame Rate's help said "Needs Frame Rate at 60", a row this build never shows: removed
+  (`settings_offered_test` checks it).
+- `SB_HAS_RELEASES` is 1 in `runtime/game/game_info.h` (and `game_identity_test` expects 1), not 0 as §0 says: Check
+  for Updates is shown. Until the first GitHub release it answers with the 404 message above; after it, it works as in
+  the other ports.
