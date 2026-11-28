@@ -38,7 +38,7 @@
 #define SB_GAME_TITLE "HP: Deathly Hallows - Part 2"
 #define SB_GAME_NAME "Harry Potter and the Deathly Hallows - Part 2"
 #define SB_GAME_RELEASE "the USA Xbox 360 release"
-#define SB_GAME_AUTO_RESOLUTION "Auto: from the screen and the GPU (1440p: 1.5x on an integrated GPU such as a Mac's, 2x on a dedicated one)."
+#define SB_GAME_AUTO_RESOLUTION "Auto: from the screen and the GPU (on a Mac's built-in GPU: 1x at the 60 fps setting, up to 2x at 30)."
 #define SB_GAME_GAMMA_OFF "Off: the flatter picture, without the ramp."
 #define SB_GAME_UNSUPPORTED " Other editions of the game (other regions) aren't supported yet."
 #define SB_GAME_SUPPORTED_DISC "This port supports the USA Xbox 360 release of Harry Potter and the Deathly Hallows - Part 2. Other editions aren't supported yet."

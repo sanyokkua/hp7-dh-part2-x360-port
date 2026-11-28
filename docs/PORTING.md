@@ -21,8 +21,8 @@ The identity changed:
 - The player folder `~/Library/Application Support/Harry Potter and the Deathly Hallows - Part 2` (ASCII hyphen in
   paths); display title with an en dash; `kPickedSubfolder` "Deathly Hallows Part 2 Game"; DMG
   `Harry-Potter-Deathly-Hallows-Part-2-<version>.dmg`.
-- GitHub repository `sanyokkua/hp7-dh-part2-x360-port`; `SB_HAS_RELEASES 0` (Check for Updates is off until the first
-  release).
+- GitHub repository `sanyokkua/hp7-dh-part2-x360-port`; `SB_HAS_RELEASES 1` (Check for Updates asks its
+  releases; before the first release it answers "no release", HTTP 404).
 - Paths: `game-hp7b/`, `ppc-hp7b/`, `config/hp7b/hp7b.toml`, `manifest_hp7b.inc`, `import_stubs_hp7b.cpp`,
   `scripts/recomp_hp7b.sh`, `build/hp7b`, `runtime/game/hp7b/`. Installer variables `HP7B_*`; the runtime's `NFSMW_*`
   variables keep their names. Tests that are specific to the game were renamed `hp7_*` -> `hp7b_*` (none were left).
@@ -285,6 +285,5 @@ Format, HDR Paper White, Asynchronous Shaders, Screen Resolution (iOS only), the
 Found:
 - Gameplay Frame Rate's help said "Needs Frame Rate at 60", a row this build never shows: removed
   (`settings_offered_test` checks it).
-- `SB_HAS_RELEASES` is 1 in `runtime/game/game_info.h` (and `game_identity_test` expects 1), not 0 as §0 says: Check
-  for Updates is shown. Until the first GitHub release it answers with the 404 message above; after it, it works as in
-  the other ports.
+- `SB_HAS_RELEASES` is 1 (`runtime/game/game_info.h`, `game_identity_test`), as in DH1: Check for Updates is shown.
+  Until the first GitHub release it answers with the 404 message above; after it, it works as in the other ports.
