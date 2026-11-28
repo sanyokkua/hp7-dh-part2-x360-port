@@ -24,8 +24,8 @@ list(FILTER RUNTIME_SOURCES EXCLUDE REGEX "/thirdparty/")
 # The game's own code (SB_GAME, top-level CMakeLists.txt): game/*.h is the
 # interface the engine calls (game/ultrawide.h, game/frame_time.h, ...);
 # game/hp7b/*.cpp implements it for Harry Potter and the Deathly Hallows - Part 2
-# (none yet: game_stubs.cpp answers every call "off"; the removed DH1 and
-# Half-Blood Prince hooks are described in game/hp7b/README.md) and
+# (frame time and cutscene skip; game_stubs.cpp answers the rest "off"; see
+# game/hp7b/README.md) and
 # kernel/import_stubs_hp7b.cpp stubs the imports only it uses
 # (scripts/gen_import_stubs.py).
 # The platform layer (platform/*.h): Windows' implementation in

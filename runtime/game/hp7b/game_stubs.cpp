@@ -1,13 +1,10 @@
 // SpeedBreaker runtime. GPL-3.0-or-later (see COPYING).
 //
 // Harry Potter and the Deathly Hallows - Part 2: the game interface the engine
-// calls (game/*.h) that has no hook in this port. Every NFS implementation of
-// it hooked recompiled functions or read guest data by the NFS games' own
-// addresses, which mean nothing in this binary; each one here is the "off"
-// answer the engine already handles (the NFS ports' stubs did the same while
-// a game's hook wasn't found). The DH1 frame-time hook (game time, movie
-// pacing) and the Half-Blood Prince hooks that were removed at the fork are
-// described in README.md next to this file.
+// calls (game/*.h) that DH2 doesn't hook: each one here is the "off" answer the
+// engine already handles, and the settings rows that would need them are hidden.
+// The hooks DH2 has (frame time, movie pacing, cutscene skip) are in
+// frame_time.cpp and cutscene_skip.cpp; README.md next to this file lists them.
 #include <stdafx.h>
 #include <game/cover_callers.h>
 #include <game/frame_time.h>

@@ -56,7 +56,7 @@ uint32_t XamGetSystemVersion()
 }
 
 // With an XOVERLAPPED, XAM completes it and the call returns ERROR_IO_PENDING
-// (as Xenia). Games check for that: DH1's save loader (sub_8215A1C0, a DH1 address: TODO(DH2) re-find by fingerprint; the
+// (as Xenia). Games check for that: DH1's save loader (DH1 sub_8215A1C0; DH2's is sub_821D7300; the
 // behaviour here is generic and harmless) treats
 // any other return, even success, as a failed load ("Load Failed. The save
 // file appears to be damaged") and never reads the file.
@@ -117,7 +117,7 @@ uint32_t XamShowDeviceSelectorUI
 
 uint32_t XGetLanguage()
 {
-    return 1; // XC_LANGUAGE_ENGLISH (TODO: setting)
+    return 1; // XC_LANGUAGE_ENGLISH: fixed (the Language row is hidden; DH2 ships only eng_gb menus)
 }
 
 uint32_t XGetAVPack()
@@ -202,7 +202,7 @@ uint32_t ExGetXConfigSetting(uint16_t Category, uint16_t Setting, void* Buffer, 
 
                 // XCONFIG_USER_LANGUAGE
                 case 0x0009:
-                    data[0] = ByteSwap(1u); // English (TODO: setting)
+                    data[0] = ByteSwap(1u); // English, fixed (as XGetLanguage)
                     break;
 
                 // XCONFIG_USER_VIDEO_FLAGS
