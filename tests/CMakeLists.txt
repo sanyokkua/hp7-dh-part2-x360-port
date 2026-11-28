@@ -95,7 +95,7 @@ sb_test(param_gen_test ARGS ${RT}/gpu/shader_translator.cpp ${RT}/gpu/renderer.c
 # Rectangle lists in either Direct3D corner order cover their rectangle
 # (gpu/rect_list.h, header only; Half-Blood Prince's scene clear left its
 # lower-left half); the shader is read to check it applies the rule.
-sb_test(rect_list_test ARGS ${RT}/gpu/shader_translator.cpp)
+sb_test(rect_list_test ARGS ${RT}/gpu/shader_translator.cpp ${RT}/gpu/renderer.cpp)
 # The display scaler's shape (gpu/scaler.h, header only): a front buffer the
 # scaler stretches (DH1's 1152x720 to 1280x720) is shown at the output's
 # shape; renderer.cpp is read to check it presents at it.
