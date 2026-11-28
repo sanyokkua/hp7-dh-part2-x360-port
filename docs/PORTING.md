@@ -106,3 +106,41 @@ notice, the EA and Bright Light WMV logos (XDK XMV player, game code), the title
 | Kinect flag | | `[0x826346A0]+4128` (script `EnableKinect`) | reader not found |
 
 Strings: `Skip_Cutscene` 0x82035D00 (used in the video player `sub_82327C10`), `SkipSelectStart` 0x8203AAB0.
+
+## 5. 60 fps (2026-11-28)
+
+DH1's frame-time hook carries over unchanged in its rule (`runtime/game/hp7b/frame_time_rule.h`) on DH2's addresses
+(`runtime/game/hp7b/frame_time.cpp`, section 4): in the interval packer `sub_823877E0` the device's TWO (+13872; XDK 11775
+had +13808) becomes ONE while Settings > Display > Gameplay Frame Rate is 60 and no movie frame came in the last 250 ms.
+The game clock (`sub_821CC870`, dt at +72) is measured, and DH2 clamps a frame's dt to 100 ms.
+
+- Movies: the XMV player's render call `sub_823C2BD8` marks a movie as playing. Unlike DH1's VP6 player, XMV waits for
+  each frame's time itself (`Sleep(ms - 5)` from its audio clock), so the rule is not needed for speed; it keeps the console's
+  cadence. The title's background is a movie (`LogosLoop.wmv`), so the title runs at 30; the main menu and the levels at 60.
+- Measured: logos and autosave notice 60.0 fps; Gringotts at 1x 31-37 fps and at Auto (2x) 23-24 fps at the game's 30,
+  GPU-bound (GPU 22.4 ms at 1x, 37.6 ms at 2x) — **while another session ran the OotP port and builds on the same Mac**.
+  Not a valid number yet; remeasure idle.
+
+## 6. Cutscene skip (2026-11-28)
+
+- **The game's own skip:** B, with the "(B) To skip movie" prompt (frontend screen `ScreenSkipMovie`), **only for a movie
+  this save has seen before**: `sub_822DE628` keeps a 32-slot seen list at save+308 (`sub_8236F438`) and shows the prompt and
+  arms the skip (state `[0x8273AAB0]` = 1) only on a repeat. The check (`sub_822DE700`, every movie frame) is action 172 = B
+  pressed edge (table 0x82610EC8). Logos never. Verified: from a save that had seen CS01, B 10 s in ended it within 1 s
+  (autosave, level). On a first viewing no button skips, on the console too.
+- **The port's skip** (DH1's): Start or Back ends any story movie, first viewing included, through the XMV player's end of
+  file (`runtime/game/movie_skip.h`: `*.wmv` but `Logo*`; `kernel/imports_file.cpp`). Verified: Start 18 s into CS01 on a
+  new game: `[movie] "GAME:\HD\CS01.wmv" skipped at 18.0 s`, autosave, Gringotts.
+- Movies are opened as `HD\<language>\<name>.wmv` first (not found), then `HD\<name>.wmv`.
+
+## 7. Testing notes
+
+- Title: START (or A) opens the main menu (Story Mode, Challenge Mode, Options, Extras). `NFSMW_INPUT_SCRIPT=
+  "18-44/1:A,62:A"` reaches New Game, difficulty and CS01 from a fresh profile.
+- A throwaway HOME with a `settings.toml` that lacks `[app] last_version` opens the runtime's "What's new" note, which
+  takes the pad's input (`[ui] What's new closed` in the log): scripted presses then look ignored by the title. Write
+  `[app]\nlast_version = "0.1.0"` into test settings.
+- The game polls `XamInputGetKeystrokeEx` with flags 2 (keyboard/chatpad); "not connected" is the right answer.
+- Audio: XMA only for the title and story-text music; gameplay and cutscene sound (Wwise `DH2_CS*.pck`) is not XMA. The mix
+  is never silent in play (`NFSMW_AUDIO_LOG=1`: rms 0.02-0.11).
+- Soak: 10 min (Continue, CS01, Gringotts walk and combat with Stupefy, 1x, 60): no crash, no stub, no halt.
