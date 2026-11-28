@@ -73,3 +73,36 @@ Placeholder, to be filled as the survey is done.
     XenonRecomp is byte-identical (DH1 uses none of the six).
 - `tools/XenonRecomp/build` came with the import as a copy of DH1's and pointed at DH1's folders (its
   `CMakeCache.txt`); it was deleted and configured again here, as `scripts/setup_tools.sh` does.
+
+## 3. First boot (2026-11-28)
+
+The first build (patches 0016-0021, the DH1 runtime unchanged but for `KeSetCurrentProcessType` and
+`VdSetDisplayModeOverride`, answered as Xenia does) reached the title at 30 fps with no new fix: legal screen, autosave
+notice, the EA and Bright Light WMV logos (XDK XMV player, game code), the title's "Press START button".
+`tools/smoke.sh 60` passes, `ctest` 96 of 96. 8 imports stay logging stubs, never called (DH1's set less
+`KeInitializeDpc`).
+
+## 4. Addresses (found by fingerprint of DH1's functions, 2026-11-28)
+
+| What | DH1 | DH2 | Evidence |
+|---|---|---|---|
+| D3D `SetRenderState_PresentInterval` | `sub_82280BD0`, device +13808 | `sub_82382F20`, device **+13872** | `stw r4,13872(r3); blr`, getter after it |
+| its call with TWO at device creation | 0x820DE7D4 in `sub_820DE618` | 0x8213FF54 in `sub_8213FD90` | `li r4,2`, then `li r4,8` |
+| interval packer (device, 0) | `sub_822853B0` | `sub_823877E0` | only `li r11,1401`; reads +13872; `slwi 8` |
+| `SynchronizeToPresentationInterval` | `sub_822857D8` | `sub_82387C08` | `li r4,0; b sub_823877E0` |
+| swap (only `VdSwap` caller) | `sub_822857E0` | `sub_82387C10` | |
+| game present | `sub_820DBE88` | `sub_8213DD48` | sync at 0x8213DE5C, swap at 0x8213DF5C |
+| clock update | `sub_821504A8` | `sub_821CC870` | dt float +72, ms +64; **dt clamped to 100 ms** (new) |
+| game clock / real-time clock | 0x824A9A60 / 0x824A9A10 | 0x82721258 / 0x827211A0 | main loop `sub_82370C08` |
+| XMV render call | (VP6 in DH1) | `sub_823C2BD8` (vtable slot 19), `Sleep(ms-5)` at 0x823C360C | Carbon's XMV player pattern; game movie frame `sub_823260E8`, open `sub_82327698`, path lang dir + `\` + name + `.wmv` |
+| fatal halt | `sub_8226F758` | `sub_82365230` | `li r3,1; bl Sleep; b .-16` |
+| OOM message | `sub_820FA1D0` | `sub_82160428` | "Out of Memory by %s heap %d size %d" |
+| heap manager pointer | 0x823C8BFC | 0x82609A2C | |
+| save loader | `sub_8215A1C0` | `sub_821D7300` | XamContentCreateEx, GetCreator; header 824 bytes (DH1 812) |
+| language getter | `sub_8226F378` | `sub_8236FFA8` | English (1) gives `eng_gb`; `eng_us` only by override |
+| CRT `memset` (bdzlr) / `memcpy` | `sub_82355E40` / 0x82355910 | `sub_82541260` / `sub_82540D30` | first 24 words identical |
+| CRT math | 0x82356058, 0x82356138 | 0x82541480, 0x82541560 | |
+| box corners, min/max, float min/max | 0x82110078, 0x82110430, 0x82110548 | 0x82182480, 0x82182838, 0x82182950 | |
+| Kinect flag | | `[0x826346A0]+4128` (script `EnableKinect`) | reader not found |
+
+Strings: `Skip_Cutscene` 0x82035D00 (used in the video player `sub_82327C10`), `SkipSelectStart` 0x8203AAB0.
