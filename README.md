@@ -48,7 +48,7 @@ How it was made, step by step: [docs/PORTING.md](docs/PORTING.md). Changes per v
 You need:
 - an **Apple Silicon Mac** (M1 or newer) with **macOS 15 or newer**;
 - **Apple's Command Line Tools** (the installer offers to install them);
-- free disk space: TBD (DH2 port in progress);
+- free disk space: about 6 GB (the game's files take 5.1 GB; the translated code and its build are removed after the install; the app is 68 MB), plus a few MB of shaders in the cache folder as you play. The install takes about two minutes on an M1 Pro;
 - your own disc image (ISO) of the **USA Xbox 360 release** of *Harry Potter and the Deathly Hallows – Part 2* (title
   45410955). Nothing of the game is included: the installer builds it on your Mac from your disc.
 
