@@ -20,15 +20,7 @@
 #include <algorithm>
 #include <atomic>
 
-// Game time and movie pacing (DH1's hook was removed at the fork): no world
-// steps counted, no frame clock, no movie frame seen (the presenter then
-// paces by its own clock).
-namespace game
-{
-    FrameTimeStats GetFrameTimeStats() { return { 0, 0, 0, 0 }; }
-    double FrameClockMs() { return 0.0; }
-    int64_t LastMovieFrameNs() { return 0; }
-}
+// Game time and movie pacing: game/hp7b/frame_time.cpp.
 
 // NFSMW_LOG_COVERS caller log: it hooked the game's vertex writer.
 namespace game::covers

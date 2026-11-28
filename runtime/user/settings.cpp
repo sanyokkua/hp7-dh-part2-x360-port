@@ -151,10 +151,10 @@ namespace settings
         // stays On, the runtime's default. Off waits for every pipeline in
         // full: 9 s at the road chase's first frame on a cold cache.
         constexpr bool kAsyncShadersHidden = true;
-        // Gameplay Frame Rate: hidden, forced to the game's own 30. Deathly
-        // Hallows - Part 2 has no frame-time hook yet (DH1's was removed at
-        // the fork: its addresses are DH1's; see game/hp7b/README.md).
-        constexpr bool kGameplayFrameRateHidden = true;
+        // Gameplay Frame Rate: shown, with Deathly Hallows - Part 2's
+        // frame-time hook (game/hp7b/frame_time.cpp: the game's present
+        // interval TWO becomes ONE; the game times its world by the clock).
+        constexpr bool kGameplayFrameRateHidden = false;
         // Frame Rate (the present rate) stays at 60: Gameplay Frame Rate needs it,
         // and 30 would only halve what the game shows (docs/PORTING.md §10).
         constexpr bool kFrameRateHidden = true;

@@ -105,6 +105,11 @@ sb_test(scaler_test ARGS ${RT}/gpu/renderer.cpp)
 sb_test(game_region_test ARGS ${RT}/kernel/imports_unleashed.cpp)
 # Cutscene skip (game/movie_skip.h): which movies, and when a Start or Back press ends one.
 sb_test(movie_skip_test)
+# DH2's Gameplay Frame Rate (game/hp7b/frame_time_rule.h, header only, DH1's
+# rule): the game's present interval TWO becomes ONE for 60 fps unless a movie
+# plays (and at Frame Rate 30); frame_time.cpp is read to check it hooks the
+# packet, the clock update and the XMV player's render call.
+sb_test(hp7b_frame_time_test ARGS ${RT}/game/hp7b/frame_time.cpp)
 # Predicated tiling drawn untiled (gpu/tile_predicate.h, header only): a draw
 # whose bin mask is only a later tile's runs in tile 0 (Half-Blood Prince's
 # right-half objects went missing); command_processor.cpp and renderer.cpp
