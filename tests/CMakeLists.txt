@@ -103,8 +103,6 @@ sb_test(scaler_test ARGS ${RT}/gpu/renderer.cpp)
 # XGetGameRegion answers as a USA console (0xFF): DH1 picks its US English
 # text only for that (imports_unleashed.cpp is read).
 sb_test(game_region_test ARGS ${RT}/kernel/imports_unleashed.cpp)
-# Cutscene skip (game/movie_skip.h): which movies, and when a Start or Back press ends one.
-sb_test(movie_skip_test)
 # DH2's Gameplay Frame Rate (game/hp7b/frame_time_rule.h, header only, DH1's
 # rule): the game's present interval TWO becomes ONE for 60 fps unless a movie
 # plays (and at Frame Rate 30); frame_time.cpp is read to check it hooks the

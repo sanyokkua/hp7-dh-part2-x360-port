@@ -124,14 +124,17 @@ The game clock (`sub_821CC870`, dt at +72) is measured, and DH2 clamps a frame's
 
 ## 6. Cutscene skip (2026-11-28)
 
-- **The game's own skip:** B, with the "(B) To skip movie" prompt (frontend screen `ScreenSkipMovie`), **only for a movie
+- **The game's own skip:** B, with the "(B) To skip movie" prompt (frontend screen `ScreenSkipMovie`), but **only for a movie
   this save has seen before**: `sub_822DE628` keeps a 32-slot seen list at save+308 (`sub_8236F438`) and shows the prompt and
   arms the skip (state `[0x8273AAB0]` = 1) only on a repeat. The check (`sub_822DE700`, every movie frame) is action 172 = B
-  pressed edge (table 0x82610EC8). Logos never. Verified: from a save that had seen CS01, B 10 s in ended it within 1 s
-  (autosave, level). On a first viewing no button skips, on the console too.
-- **The port's skip** (DH1's): Start or Back ends any story movie, first viewing included, through the XMV player's end of
-  file (`runtime/game/movie_skip.h`: `*.wmv` but `Logo*`; `kernel/imports_file.cpp`). Verified: Start 18 s into CS01 on a
-  new game: `[movie] "GAME:\HD\CS01.wmv" skipped at 18.0 s`, autosave, Gringotts.
+  pressed edge (table 0x82610EC8). Logos never. The skip stops the movie, its Wwise audio (`DH2_CS*.pck`) and the level
+  script's timeline.
+- **The port** (`runtime/game/hp7b/cutscene_skip.cpp`): `sub_8236F438` (one caller) still records the movie but always
+  answers "seen", so every story cutscene offers the game's own B skip. Verified: B 23 s into a first-time CS01 on a new
+  profile: autosave 1 s later, then the in-engine cart ride and the "Gringotts" title card, as after the natural end.
+- **Removed:** DH1's Start/Back skip (an end of file to the movie's reads). In DH2 it ended only the picture. Owner's play
+  2026-11-28: CS01 skipped, its sound went on into the level; CS02 skipped at 10 s, then 140 s of black screen with the
+  cutscene's sound (the level waits for the cutscene's timeline; Hogsmeade loaded at the moment CS02 would have ended).
 - Movies are opened as `HD\<language>\<name>.wmv` first (not found), then `HD\<name>.wmv`.
 
 ## 7. Testing notes

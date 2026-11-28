@@ -7,11 +7,7 @@
 // the status block and signalling the event.
 #include <stdafx.h>
 #include <cerrno>
-#include <chrono>
-#include <game/movie_skip.h>
-#include <hid/input.h>
 #include <kernel/write_watch.h>
-#include <ui/ui.h>
 #include <report/report.h>
 #include "dispatcher.h"
 #include "function.h"
@@ -117,8 +113,6 @@ static_assert(offsetof(X_FILE_DIRECTORY_INFORMATION, fileName) == 0x40);
 
 // Signaled at all times: every operation has completed by the time it
 // returns, so waiting on the file handle never blocks.
-constexpr const char* kSkipHint = "Press Start or Back to skip the cutscene";
-
 struct FileObject final : Waitable
 {
     int fd = -1;
@@ -128,9 +122,6 @@ struct FileObject final : Waitable
     bool isDirectory = false;
     bool synchronous = true;
     uint64_t position = 0;
-    // A movie (.wmv): when it opened, and whether a skip has ended it (game/movie_skip.h).
-    std::chrono::steady_clock::time_point opened = std::chrono::steady_clock::now();
-    bool movieSkipped = false;
     // Directory enumeration.
     std::vector<std::filesystem::path> entries;
     size_t nextEntry = 0;
@@ -302,8 +293,6 @@ uint32_t NtCreateFile(be<uint32_t>* handleOut, uint32_t desiredAccess, XOBJECT_A
     *handleOut = GetKernelHandle(file);
     fprintf(stderr, "[file] open \"%s\" -> %s%s\n", guestPath->c_str(), resolved->host.string().c_str(),
         action == FILE_CREATED ? " (created)" : "");
-    if (game::movieskip::Skippable(*guestPath))
-        ui::Toast(kSkipHint, 5.0);  // a cutscene: Start or Back skips it (game/movie_skip.h)
     Complete(iosb, STATUS_SUCCESS, action);
     return STATUS_SUCCESS;
 }
@@ -339,20 +328,7 @@ uint32_t NtReadFile(uint32_t fileHandle, uint32_t eventHandle, uint32_t apcRouti
     // at lr 82621950.)
     uint8_t* dst = static_cast<uint8_t*>(buffer);
     ssize_t n = 0;
-    // A cutscene movie ends when a Start or Back press arrives while it plays: the player's next read gets end
-    // of file, as at the end of the file, and the game ends the movie its own way (game/movie_skip.h).
-    if (!file->movieSkipped && game::movieskip::Skippable(file->guestPath))
-    {
-        const double age = std::chrono::duration<double>(std::chrono::steady_clock::now() - file->opened).count();
-        if (game::movieskip::ShouldEnd(true, age, hid::SecondsSinceStartOrBack()))
-        {
-            file->movieSkipped = true;
-            ui::WithdrawToast(kSkipHint);
-            fprintf(stderr, "[movie] \"%s\" skipped at %.1f s (Start or Back): end of file at offset %llu\n", file->guestPath.c_str(), age,
-                (unsigned long long)pos);
-        }
-    }
-    while (uint32_t(n) < length && !file->movieSkipped)
+    while (uint32_t(n) < length)
     {
         int64_t got = platform::ReadAt(file->fd, dst + n, length - uint32_t(n), pos + uint64_t(n));
         if (got < 0 && errno == EFAULT)

@@ -74,9 +74,6 @@ namespace hid
     // controller, the keyboard's controls, NFSMW_INPUT_SCRIPT), as of the
     // last Update; from the first Update on.
     double SecondsSinceInput();
-    // Any thread: seconds since the game last saw Start or Back go down on pad 0 (the script's taps too; infinity
-    // if never). The cutscene skip (game/movie_skip.h) asks it.
-    double SecondsSinceStartOrBack();
     // At exit: stop any rumble (the process may outlive nothing that would).
     void Shutdown();
     // NFSMW_INPUT_SCRIPT's clock: guest seconds since launch (any thread).

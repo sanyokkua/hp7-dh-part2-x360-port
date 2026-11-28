@@ -58,7 +58,6 @@ namespace
     SDL_Gamepad* s_gamepad = nullptr;
     std::atomic<bool> s_blocked{ false };
     // When Start or Back last went down in the game's pad 0 (steady clock ticks; 0: never).
-    std::atomic<int64_t> s_startBackNs{ 0 };
 
     // Split screen (game/split_screen.h, hid/player_slots.h): XInput users
     // 1-3 are the other players' controllers. Under s_mutex, written by
@@ -1304,14 +1303,6 @@ namespace hid
         return std::chrono::duration<double>(std::chrono::steady_clock::now() - s_lastInput).count();
     }
 
-    double SecondsSinceStartOrBack()
-    {
-        const int64_t at = s_startBackNs.load(std::memory_order_relaxed);
-        if (at == 0)
-            return std::numeric_limits<double>::infinity();
-        const auto since = std::chrono::steady_clock::now().time_since_epoch() - std::chrono::steady_clock::duration(at);
-        return std::chrono::duration<double>(since).count();
-    }
 
     void SetBlocked(bool blocked)
     {
@@ -1444,9 +1435,6 @@ namespace hid
         const bool menuClosed = s_wasBlocked && !blocked;
         if (s_wasBlocked && !blocked)
             s_latchedButtons = p.buttons;
-        // A menu opening (the Back + Start chord) takes back a Start or Back that would skip a cutscene.
-        if (blocked && !s_wasBlocked)
-            s_startBackNs.store(0, std::memory_order_relaxed);
         // A Back pressed in the menu (or the one that closed it) is never replayed.
         if ((blocked || s_wasBlocked) && padBack)
             s_backState = BackState::Swallow;
@@ -1685,10 +1673,6 @@ uint32_t XamInputGetState(uint32_t userIndex, uint32_t flags, XAMINPUT_STATE* st
         if (memcmp(&p, &last, sizeof(p)) != 0)
         {
             s_packet++;
-            // Start or Back going down, as the game sees them (hid::SecondsSinceStartOrBack).
-            constexpr uint16_t kSkipButtons = XAMINPUT_GAMEPAD_START | XAMINPUT_GAMEPAD_BACK;
-            if ((p.buttons & kSkipButtons) & ~last.buttons)
-                s_startBackNs.store(std::chrono::steady_clock::now().time_since_epoch().count(), std::memory_order_relaxed);
             last = p;
         }
         packet = s_packet;
