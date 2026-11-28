@@ -1,10 +1,10 @@
 # Third-party notices
 
-Harry Potter and the Deathly Hallows - Part 1 for Mac is free software under the GNU General Public License, version 3 or
+Harry Potter and the Deathly Hallows - Part 2 for Mac is free software under the GNU General Public License, version 3 or
 (at your option) any later version (GPL-3.0-or-later; [`COPYING`](COPYING), [`NOTICE`](NOTICE)). It is built on the
 SpeedBreaker runtime and on the software by others listed here, under their own licenses. The license texts are in
 [`LICENSES/`](LICENSES); the installer carries them in `Contents/Resources/kit/licenses/` and the installed app in
-`Harry Potter and the Deathly Hallows - Part 1.app/Contents/Resources/licenses`.
+`Harry Potter and the Deathly Hallows - Part 2.app/Contents/Resources/licenses`.
 
 ## The runtime and the recompiler
 
@@ -63,14 +63,14 @@ series' ports, which come from **NFSU2Deadware** by LeoDeadware (Copyright (c) 2
 
 FFmpeg and libmspack (LGPL-2.1) are linked into the game on the player's Mac. Their complete source code, at the versions
 in the downloads, is published next to the downloads of each release on the project's
-[Releases](https://github.com/sanyokkua/hp7-dh-part1-x360-port/releases) page, as
-`Harry-Potter-Deathly-Hallows-Part-1-<version>-third-party-source.tar.xz` ([`tools/make_source_archive.sh`](tools/make_source_archive.sh)):
+[Releases](https://github.com/sanyokkua/hp7-dh-part2-x360-port/releases) page, as
+`Harry-Potter-Deathly-Hallows-Part-2-<version>-third-party-source.tar.xz` ([`tools/make_source_archive.sh`](tools/make_source_archive.sh)):
 
 - FFmpeg 7.1.1 as released (`ffmpeg-7.1.1.tar.xz`), SpeedBreaker's patch and the build script with its configure
   options;
 - libmspack, as XenonRecomp carries it.
 
-If it is ever missing, ask through the project's [issue tracker](https://github.com/sanyokkua/hp7-dh-part1-x360-port/issues):
+If it is ever missing, ask through the project's [issue tracker](https://github.com/sanyokkua/hp7-dh-part2-x360-port/issues):
 for at least three years after a release, a copy is provided at no charge.
 
 ## Tools used to build it, not shipped

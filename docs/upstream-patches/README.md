@@ -19,10 +19,11 @@ The SpeedBreaker runtime by **project(u) and the SpeedBreaker contributors** (GP
    manifests, import stubs and region table removed, as were iOS, SteamOS and Windows packaging (the runtime's Windows
    platform layer, `runtime/platform/win32`, stays as SpeedBreaker has it, unbuilt here). [`docs/PORTING.md`](../PORTING.md)
    section 0 lists what was removed and why; section 2 lists the NFS hooks, by fingerprint, for anyone porting another game.
-4. **This port** (Deathly Hallows - Part 1, `SB_GAME=hp7`) was forked on 2026-11-27 from the Half-Blood Prince port
-   ([sanyokkua/hp6-hbp-x360-port](https://github.com/sanyokkua/hp6-hbp-x360-port) at `5264234`) with a `git archive` copy
-   and a fresh history, with the game's identity renamed and the Half-Blood Prince's game hooks removed (another engine);
-   see [`docs/PORTING.md`](../PORTING.md) section 0.
+4. **This port** (Deathly Hallows - Part 2, `SB_GAME=hp7b`) was forked on 2026-11-28 from the Deathly Hallows - Part 1
+   port ([sanyokkua/hp7-dh-part1-x360-port](https://github.com/sanyokkua/hp7-dh-part1-x360-port) at `20013ba`, same engine;
+   itself forked from the Half-Blood Prince port, [sanyokkua/hp6-hbp-x360-port](https://github.com/sanyokkua/hp6-hbp-x360-port)
+   at `5264234`) with a `git archive` copy and a fresh history, with the game's identity renamed and DH1's game hooks and
+   guest addresses removed; see [`docs/PORTING.md`](../PORTING.md) section 0.
 
 What the Half-Blood Prince port changed afterwards (its hooks in `runtime/game/hp6/`, the renderer and kernel fixes,
 the 60 fps option, the settings menu audit, the installer kit) is in this repository's history and in `docs/PORTING.md`.
@@ -67,13 +68,13 @@ kit's copy with Apple's clang. Patches 0012-0014 are general fixes, candidates f
 FFmpeg 7.1.1 as released (`https://ffmpeg.org/releases/ffmpeg-7.1.1.tar.xz`, SHA-256 `733984395e0d...03b1`, downloaded by
 `scripts/setup_tools.sh` and `scripts/macos/build_deps.sh` and checked against that hash) with SpeedBreaker's
 `0001-xma-single-stream-no-holdback.patch`, configured as a decoder-only static build by `scripts/build_ffmpeg_xma.sh`.
-Each release's `Harry-Potter-Deathly-Hallows-Part-1-<version>-third-party-source.tar.xz` holds all three, with libmspack
+Each release's `Harry-Potter-Deathly-Hallows-Part-2-<version>-third-party-source.tar.xz` holds all three, with libmspack
 (`tools/make_source_archive.sh`).
 
 ## extract-xiso (`thirdparty/extract-xiso`)
 
 [XboxDev/extract-xiso](https://github.com/XboxDev/extract-xiso) release 2.7.1 (BSD-style, by in and the XboxDev
-maintainers), unchanged: developers use it to unpack their disc image into `game-hp7/files`. The installer doesn't ship
+maintainers), unchanged: developers use it to unpack their disc image into `game-hp7b/files`. The installer doesn't ship
 it; it reads the disc image with its own `mac/xiso.py`.
 
 ## The installer (`installer/`, `mac/`, `tools/`, `tests/dmg_no_game_code.sh`)

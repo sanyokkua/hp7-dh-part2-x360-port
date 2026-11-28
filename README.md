@@ -1,9 +1,9 @@
-# Harry Potter Deathly Hallows – Part 1 for Mac
+# Harry Potter Deathly Hallows – Part 2 for Mac
 
-*Harry Potter and the Deathly Hallows – Part 1* (EA Bright Light / Electronic Arts), the Xbox 360 version, ported to run
+*Harry Potter and the Deathly Hallows – Part 2* (EA Bright Light / Electronic Arts), the Xbox 360 version, ported to run
 natively on Apple Silicon Macs.
 
-**Version 0.1.0 (unreleased).** TBD (DH1 port in progress): what is played, speed and resolution are not known yet. There is
+**Version 0.1.0 (unreleased).** TBD (DH2 port in progress): what is played, speed and resolution are not known yet. There is
 no release yet, so there is no download. The installer is meant to work the series' way: it builds the game on your Mac from
 your own disc.
 
@@ -45,23 +45,23 @@ How it was made, step by step: [docs/PORTING.md](docs/PORTING.md). Changes per v
 You need:
 - an **Apple Silicon Mac** (M1 or newer) with **macOS 15 or newer**;
 - **Apple's Command Line Tools** (the installer offers to install them);
-- free disk space: TBD (DH1 port in progress);
-- your own disc image (ISO) of the **USA Xbox 360 release** of *Harry Potter and the Deathly Hallows – Part 1* (title
-  454108F9). Nothing of the game is included: the installer builds it on your Mac from your disc.
+- free disk space: TBD (DH2 port in progress);
+- your own disc image (ISO) of the **USA Xbox 360 release** of *Harry Potter and the Deathly Hallows – Part 2* (title
+  45410955). Nothing of the game is included: the installer builds it on your Mac from your disc.
 
-1. Once a release exists, download `Harry-Potter-Deathly-Hallows-Part-1-<version>.dmg` from
-   [Releases](https://github.com/sanyokkua/hp7-dh-part1-x360-port/releases), open it and drag
-   **Harry Potter and the Deathly Hallows - Part 1 Installer** to Applications.
+1. Once a release exists, download `Harry-Potter-Deathly-Hallows-Part-2-<version>.dmg` from
+   [Releases](https://github.com/sanyokkua/hp7-dh-part2-x360-port/releases), open it and drag
+   **Harry Potter and the Deathly Hallows - Part 2 Installer** to Applications.
 2. **Open it.** The installer isn't notarized by Apple, so the first time macOS refuses. Close that message (don't move
    it to the Trash), go to **System Settings > Privacy & Security**, scroll to the message about it, click
    **Open Anyway** and confirm.
 3. **Apple's Command Line Tools.** The game is compiled with them. If they aren't installed, macOS offers to install
    them: click Install, and the installer goes on by itself when they are there.
 4. **Choose your disc image.** The installer copies the game's files into
-   `~/Library/Application Support/Harry Potter and the Deathly Hallows - Part 1/game`, checking every file against the USA
+   `~/Library/Application Support/Harry Potter and the Deathly Hallows - Part 2/game`, checking every file against the USA
    disc's SHA-256, translates the game's program to C++ with XenonRecomp, checks the result against the tested one and
    compiles it. This is done once, and a window shows how far it is.
-5. **Harry Potter and the Deathly Hallows - Part 1** is put in Applications (in `~/Applications` when Applications isn't
+5. **Harry Potter and the Deathly Hallows - Part 2** is put in Applications (in `~/Applications` when Applications isn't
    writable) and opens. Play it from there. You can delete the disc image and the installer afterwards; opening the
    installer again offers Play or Rebuild.
 
@@ -70,7 +70,7 @@ The app's icon is made from the game's own title image on your disc, like the ot
 ### Controls
 
 **A controller** works as on the Xbox 360: anything macOS knows (Xbox, PlayStation, MFi). Connect it before or while the
-game runs. Which controls the game uses: TBD (DH1 port in progress).
+game runs. Which controls the game uses: TBD (DH2 port in progress).
 
 **The keyboard** works as a controller at the same time. The defaults (Settings > Controls changes them, two keys for
 each control):
@@ -142,22 +142,22 @@ The game saves the way it always did: it asks to turn on autosave at the start o
 
 | Folder | What |
 |---|---|
-| `~/Library/Application Support/Harry Potter and the Deathly Hallows - Part 1/game/` | the disc's files |
+| `~/Library/Application Support/Harry Potter and the Deathly Hallows - Part 2/game/` | the disc's files |
 | `.../save/` | the game's saves (the console's save device) |
 | `.../settings.toml` | the settings menu's choices |
 | `.../logs/` | the game's logs (one per run, the last few), crash and hang reports, and `install.log` |
 | `.../build/` | the installer's work folder |
-| `~/Library/Caches/Harry Potter and the Deathly Hallows - Part 1/` | translated shaders, made while you play |
+| `~/Library/Caches/Harry Potter and the Deathly Hallows - Part 2/` | translated shaders, made while you play |
 
-To remove the game, delete **Harry Potter and the Deathly Hallows - Part 1** from Applications and these two folders.
+To remove the game, delete **Harry Potter and the Deathly Hallows - Part 2** from Applications and these two folders.
 
 ### Known limits
 
-TBD (DH1 port in progress). Nothing has been played or checked yet.
+TBD (DH2 port in progress). Nothing has been played or checked yet.
 
 ## Screenshots
 
-TBD (DH1 port in progress).
+TBD (DH2 port in progress).
 
 ## How it works
 
@@ -174,11 +174,11 @@ three-core IBM CPU with Microsoft's kernel and ATI's Xenos graphics chip. A Mac 
 - **Graphics:** the game still writes the Xenos chip's command lists. The runtime reads them, translates the chip's
   shaders to SPIR-V and draws with Vulkan, which MoltenVK runs on Metal, at a higher resolution, then anti-aliases and
   scales the picture for your screen.
-- **Sound and movies:** TBD (DH1 port in progress).
-- **The engine** is EA Bright Light's. Its details are TBD (DH1 port in progress).
-- **Hand-written parts** for this game (`runtime/game/hp7/`): none yet. The Half-Blood Prince's hooks (exit code of a
-  thread, a tiling guard, the 60 fps option) were removed because their addresses belong to another engine; what they did
-  is in `runtime/game/hp7/README.md`. Findings: [docs/PORTING.md](docs/PORTING.md).
+- **Sound and movies:** TBD (DH2 port in progress).
+- **The engine** is EA Bright Light's. Its details are TBD (DH2 port in progress).
+- **Hand-written parts** for this game (`runtime/game/hp7b/`): none yet. DH1's 60 fps hook and the Half-Blood Prince's
+  hooks (exit code of a thread, a tiling guard) were removed because their addresses belong to another executable; what
+  they did is in `runtime/game/hp7b/README.md`. Findings: [docs/PORTING.md](docs/PORTING.md).
 
 ## Architecture
 
@@ -192,7 +192,7 @@ flowchart LR
     CPP --> CLANG["clang<br/>(Command Line Tools)"]
     KIT["installer kit: the runtime as compiled objects,<br/>FFmpeg-XMA, SDL3, Vulkan loader, MoltenVK"] --> CLANG
     GAME -->|"title image"| ICON["the app's icon"]
-    CLANG --> APP["Harry Potter and the Deathly Hallows - Part 1.app"]
+    CLANG --> APP["Harry Potter and the Deathly Hallows - Part 2.app"]
     ICON --> APP
 ```
 
@@ -201,7 +201,7 @@ flowchart LR
 ```mermaid
 flowchart TB
     subgraph game["the game (translated to C++)"]
-        CODE["the game's functions<br/>+ hand-written hooks (runtime/game/hp7)"]
+        CODE["the game's functions<br/>+ hand-written hooks (runtime/game/hp7b)"]
     end
     subgraph runtime["SpeedBreaker runtime"]
         KRN["kernel and XAM: threads, files,<br/>saves, timers, vblank"]
@@ -223,8 +223,8 @@ flowchart TB
 
 | Folder | What |
 |---|---|
-| `runtime/` | the SpeedBreaker runtime (kernel, GPU, audio, input, settings menu, reports) and this game's hooks (`game/hp7/`) |
-| `config/hp7/` | XenonRecomp's configuration for this game's `default.xex` (addresses and jump tables only) |
+| `runtime/` | the SpeedBreaker runtime (kernel, GPU, audio, input, settings menu, reports) and this game's hooks (`game/hp7b/`) |
+| `config/hp7b/` | XenonRecomp's configuration for this game's `default.xex` (addresses and jump tables only) |
 | `recomp/` | builds the translated code into a library |
 | `thirdparty/` | XenonRecomp (hedge-dev's, with this project's patches applied) and extract-xiso, vendored |
 | `patches/` | the patches on XenonRecomp (`xenonrecomp/`, 0001-0015) and on FFmpeg (`ffmpeg/`) |
@@ -244,13 +244,13 @@ translated code.
 ```sh
 brew install cmake ninja llvm sdl3 glslang molten-vk vulkan-loader vulkan-headers
 scripts/setup_tools.sh                       # XenonRecomp (thirdparty/, patched), extract-xiso, FFmpeg-XMA into tools/
-# Your disc's files into game-hp7/files (including default.xex), then:
-scripts/recomp_hp7.sh                        # XenonRecomp: default.xex -> ppc-hp7/
-cmake -S . -B build/hp7 -G Ninja -DCMAKE_BUILD_TYPE=Release -DSB_GAME=hp7 -DSB_TESTS=ON \
+# Your disc's files into game-hp7b/files (including default.xex), then:
+scripts/recomp_hp7b.sh                        # XenonRecomp: default.xex -> ppc-hp7b/
+cmake -S . -B build/hp7b -G Ninja -DCMAKE_BUILD_TYPE=Release -DSB_GAME=hp7b -DSB_TESTS=ON \
   -DCMAKE_C_COMPILER=/opt/homebrew/opt/llvm/bin/clang -DCMAKE_CXX_COMPILER=/opt/homebrew/opt/llvm/bin/clang++
-cmake --build build/hp7 && ctest --test-dir build/hp7 -j4
-tools/smoke.sh                               # boot check: 60 s, START, the settings menu, the last frame not black (not adapted to DH1 yet)
-scripts/run_dev.sh /tmp/hp7-run 600          # play this build with a throwaway HOME (SAVE_FROM=<save folder>)
+cmake --build build/hp7b && ctest --test-dir build/hp7b -j4
+tools/smoke.sh                               # boot check: 60 s, START, the settings menu, the last frame not black (not adapted to DH2 yet)
+scripts/run_dev.sh /tmp/hp7b-run 600          # play this build with a throwaway HOME (SAVE_FROM=<save folder>)
 scripts/macos/build_deps.sh build/deps       # once, for the DMG: SDL3, Vulkan loader, glslang, SPIRV-Tools, FFmpeg-XMA for macOS 15
 tools/make_dmg.sh                            # the installer DMG (build/kit with Apple's clang), checked by tests/dmg_no_game_code.sh
 tools/publish_check.sh                       # before a push: no game files, nothing large, no secrets
@@ -263,7 +263,7 @@ archive (`tools/make_source_archive.sh`). How the kit works: [docs/PORTING.md](d
 game's files), `NFSMW_RESOLUTION=1x`, `NFSMW_INPUT_SCRIPT="12:START,50:DOWN,52:A,..."` (scripted
 controller input), `NFSMW_UI_KEYS="20:F1"` (scripted keys), `NFSMW_CHECK_PRESENT_SEC=<s>,...` (save the presented frame),
 `NFSMW_DUMP_FRAMES=<dir>`, `NFSMW_PERF_OVERLAY=1`, `NFSMW_DRAW_LOG_FRAME=<n>`; every setting has one (the menu shows it).
-The installer: `HP7_IMPORT_ISO=<iso>`, `HP7_INSTALL_DIR=<folder>`, `HP7_NO_UI=1`, `HP7_BUILD_JOBS=<n>`.
+The installer: `HP7B_IMPORT_ISO=<iso>`, `HP7B_INSTALL_DIR=<folder>`, `HP7B_NO_UI=1`, `HP7B_BUILD_JOBS=<n>`.
 
 ## Thanks
 
@@ -295,13 +295,13 @@ the recompiler came from is in [docs/upstream-patches/](docs/upstream-patches/),
 history. **If you reuse this code, keep the credit to those projects and their links**, as we do. The installer kit
 carries FFmpeg and libmspack (LGPL-2.1) as libraries linked on your Mac, so they can be relinked with your own versions;
 their complete source is published next to each release as
-`Harry-Potter-Deathly-Hallows-Part-1-<version>-third-party-source.tar.xz`.
+`Harry-Potter-Deathly-Hallows-Part-2-<version>-third-party-source.tar.xz`.
 
 ## Legal notice
 
 Unofficial fan project, not affiliated with or endorsed by Warner Bros., Electronic Arts or Microsoft. Harry Potter
 characters, names and related indicia are trademarks of and © Warner Bros. Entertainment Inc.; the game was developed by
-EA Bright Light and published by Electronic Arts Inc.; "Harry Potter and the Deathly Hallows – Part 1" is a trademark of Warner Bros.
+EA Bright Light and published by Electronic Arts Inc.; "Harry Potter and the Deathly Hallows – Part 2" is a trademark of Warner Bros.
 Entertainment; Xbox 360 is a trademark of Microsoft. This repository and its releases
 contain no game code and no game data: you need your own legally obtained copy of the game, and the game is built from
 it on your own Mac.
