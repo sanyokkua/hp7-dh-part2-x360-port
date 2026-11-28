@@ -346,7 +346,7 @@ namespace ui
 #ifdef __APPLE__
             if (!gameMode)
                 return install::FolderPickerHint(false, true, false, bundle.extension() == ".app"
-                    ? ShellPath(bundle / "Contents/MacOS/hpdh1") : std::string("hpdh1"), image);
+                    ? ShellPath(bundle / "Contents/MacOS/hpdh2") : std::string("hpdh2"), image);
 #elif defined(_WIN32)
             // A Command Prompt's quoting, and the game's exe (SB_WINDOWS_EXE).
             (void)gameMode;

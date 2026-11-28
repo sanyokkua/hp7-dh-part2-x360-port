@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
 """The installer's disc import: the game's files from the player's own disc image into the game folder.
 
-    python3 -I import_disc.py <disc image> <game dir> <manifest_hp7.inc>
+    python3 -I import_disc.py <disc image> <game dir> <manifest_hp7b.inc>
 
 Reads the Xbox 360 (XGD2) image with xiso.py (game partition at 0xFD90000), checks default.xex's SHA-256 first, then
-copies the manifest's files (runtime/install/manifest_hp7.inc: names, sizes, SHA-256) into <game dir>.part, hashing
+copies the manifest's files (runtime/install/manifest_hp7b.inc: names, sizes, SHA-256) into <game dir>.part, hashing
 each one as it is copied, writes the marker the game's own installer writes (runtime/install/installer.cpp WriteMarker,
 which FindGameInstall requires) and renames the folder to <game dir>. The disc's other files ($SystemUpdate) are left.
-Exit 0 = done; 3 = not an Xbox 360 disc; 4 = an Xbox 360 game, not Deathly Hallows - Part 1; 5 = Deathly Hallows - Part 1,
+Exit 0 = done; 3 = not an Xbox 360 disc; 4 = an Xbox 360 game, not Deathly Hallows - Part 2; 5 = Deathly Hallows - Part 2,
 another edition; 6 = a file of the disc does not match (a bad dump).
 """
 import hashlib
@@ -97,9 +97,9 @@ def main():
                     other = title_id(x.read(64 * 1024))
                 shutil.rmtree(tmp, ignore_errors=True)
                 if other == tid:
-                    print("import: default.xex %s: Deathly Hallows – Part 1, another edition" % got, flush=True)
+                    print("import: default.xex %s: Deathly Hallows – Part 2, another edition" % got, flush=True)
                     return 5
-                print("import: default.xex %s (title %s): not Deathly Hallows – Part 1" % (got, "%08X" % other if other else "?"), flush=True)
+                print("import: default.xex %s (title %s): not Deathly Hallows – Part 2" % (got, "%08X" % other if other else "?"), flush=True)
                 return 4
             if got != sha:
                 shutil.rmtree(tmp, ignore_errors=True)

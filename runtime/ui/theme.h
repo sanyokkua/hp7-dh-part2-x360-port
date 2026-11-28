@@ -4,7 +4,7 @@
 // notices, the installer and every other screen of ours take it from
 // (ui/ui.cpp's ApplyStyle and PushAccentText). Header only.
 //
-// Harry Potter and the Deathly Hallows - Part 1: silver #C4C9CE for the strokes
+// Harry Potter and the Deathly Hallows - Part 2 (DH1's colours, kept for now): silver #C4C9CE for the strokes
 // (check marks, slider grabs, the selection's cursor, the tab's overline,
 // titles) and antique gold #B8862E for the translucent fills behind a hovered or
 // selected row, a button and a tab.
@@ -28,7 +28,7 @@ namespace ui::theme
         return { float((rgb >> 16) & 0xFF) / 255.0f, float((rgb >> 8) & 0xFF) / 255.0f, float(rgb & 0xFF) / 255.0f };
     }
 
-    // Silver for the strokes, antique gold for the fills (the Deathly Hallows - Part 1 cover).
+    // Silver for the strokes, antique gold for the fills (the Deathly Hallows - Part 1 cover; DH1's colours are kept for DH2 for now).
     constexpr Rgb kAccent = FromHex(0xC4C9CE);
     constexpr Rgb kAccentFill = FromHex(0xB8862E);
 }

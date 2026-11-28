@@ -1,11 +1,11 @@
-# Compiles XenonRecomp's output (../ppc-hp7, generated from the user's own XEX
+# Compiles XenonRecomp's output (../ppc-hp7b, generated from the user's own XEX
 # and never committed) into a static library. Regenerate it with:
-#   mkdir -p ppc-hp7
-#   tools/XenonRecomp/build/XenonRecomp/XenonRecomp config/hp7/hp7.toml tools/XenonRecomp/XenonUtils/ppc_context.h
+#   mkdir -p ppc-hp7b
+#   tools/XenonRecomp/build/XenonRecomp/XenonRecomp config/hp7b/hp7b.toml tools/XenonRecomp/XenonUtils/ppc_context.h
 set(ROOT ${CMAKE_CURRENT_SOURCE_DIR}/..)
 # Built from the top-level CMakeLists.txt.
-set(PPC_DIR ${ROOT}/ppc-hp7)
-set(PPC_CONFIG config/hp7/hp7.toml)
+set(PPC_DIR ${ROOT}/ppc-hp7b)
+set(PPC_CONFIG config/hp7b/hp7b.toml)
 file(GLOB PPC_SOURCES ${PPC_DIR}/*.cpp)
 if(NOT PPC_SOURCES)
     message(FATAL_ERROR "No generated sources in ${PPC_DIR}. Run XenonRecomp (${PPC_CONFIG}) first.")

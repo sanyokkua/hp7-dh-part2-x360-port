@@ -1,14 +1,14 @@
 #!/bin/sh
-# run_dev.sh <scratch-home> [seconds]: run the dev build on game-hp7/files with a throwaway HOME.
+# run_dev.sh <scratch-home> [seconds]: run the dev build on game-hp7b/files with a throwaway HOME.
 # SAVE_FROM=<dir>: copy a save folder (a player folder's save/, from an earlier run) into the fresh HOME first,
 # to test "Continue adventure". KEEP_HOME=1: keep the HOME as it is (no wipe) for a second run on the same data.
 H=$1; S=${2:-60}
 [ "${KEEP_HOME:-0}" = 1 ] || rm -rf "$H"
 mkdir -p "$H"
 if [ -n "$SAVE_FROM" ]; then
-  P="$H/Library/Application Support/Harry Potter and the Deathly Hallows - Part 1"
+  P="$H/Library/Application Support/Harry Potter and the Deathly Hallows - Part 2"
   mkdir -p "$P" && rm -rf "$P/save" && cp -R "$SAVE_FROM" "$P/save"
 fi
-HOME="$H" NFSMW_GAME_DIR="$PWD/game-hp7/files" NFSMW_STUB_CONTINUE=${NFSMW_STUB_CONTINUE:-1} \
-  timeout "$S" build/hp7/runtime/hpdh1 > "$H/stdout.log" 2>&1
+HOME="$H" NFSMW_GAME_DIR="$PWD/game-hp7b/files" NFSMW_STUB_CONTINUE=${NFSMW_STUB_CONTINUE:-1} \
+  timeout "$S" build/hp7b/runtime/hpdh2 > "$H/stdout.log" 2>&1
 echo "exit $?" >> "$H/stdout.log"

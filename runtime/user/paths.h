@@ -37,12 +37,12 @@ inline std::filesystem::path GetGamePath()
 }
 
 // The per-user folders are named for the game: "Harry Potter and the Deathly Hallows
-// - Part 1" (macOS: ~/Library/Application Support/<it>/, Windows) or
-// hp7-dh1 (Linux). There is no older name to migrate from.
+// - Part 2" (macOS: ~/Library/Application Support/<it>/, Windows) or
+// hp7-dh2 (Linux). There is no older name to migrate from.
 #if defined(__APPLE__) || defined(_WIN32)
-inline constexpr const char* kUserFolderName = "Harry Potter and the Deathly Hallows - Part 1";
+inline constexpr const char* kUserFolderName = "Harry Potter and the Deathly Hallows - Part 2";
 #else
-inline constexpr const char* kUserFolderName = "hp7-dh1";
+inline constexpr const char* kUserFolderName = "hp7-dh2";
 #endif
 inline constexpr const char* kOldUserFolderName = "nfsmw-recomp";
 

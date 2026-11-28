@@ -33,10 +33,10 @@ namespace
         const KnownUnsupportedXex* standard = KnownUnsupportedForXex(kStandardSize, kStandardSha);
         CHECK(KnownUnsupportedXexes().empty(), "no unsupported edition known: %zu", KnownUnsupportedXexes().size());
         CHECK(standard == nullptr, "NFS: Carbon's standard edition means nothing here");
-        // The supported disc: the USA default.xex (title 454108F9).
+        // The supported disc: the USA default.xex (title 45410955).
         const ManifestFile& xex = GameManifest().Xex();
-        CHECK(xex.sha256 == "6501874dbfafa238048eb1aaebe1c17d9c5a11f6c9e98fff0f714e64b335471e", "the USA default.xex");
-        CHECK(GameManifest().titleId == 0x454108F9, "title %08X", GameManifest().titleId);
+        CHECK(xex.sha256 == "885309ad787514674f35673287c74db0b2aced1906f2b4b962ec34ff3e247357", "the USA default.xex");
+        CHECK(GameManifest().titleId == 0x45410955, "title %08X", GameManifest().titleId);
         CHECK(!KnownUnsupportedForXex(xex.size, xex.sha256), "the supported disc is not known-unsupported");
     }
 

@@ -1,17 +1,17 @@
 #!/bin/bash
-# Boot gate: runs the dev build for N seconds in a throwaway HOME on game-hp7/files: START at the title, the settings menu
+# Boot gate: runs the dev build for N seconds in a throwaway HOME on game-hp7b/files: START at the title, the settings menu
 # opened and closed (F1), three presented frames captured (NFSMW_CHECK_PRESENT_SEC: after post-processing and the UI).
 # Passes when the game is still running at the end (no crash or hang report) and the last capture is not black.
-#   tools/smoke.sh [seconds=60] [binary=build/hp7/runtime/hpdh1]
+#   tools/smoke.sh [seconds=60] [binary=build/hp7b/runtime/hpdh2]
 set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
-SECS="${1:-60}"; BIN="$(cd "$(dirname "${2:-$ROOT/build/hp7/runtime/hpdh1}")" && pwd)/$(basename "${2:-hpdh1}")"
-[[ -x "$BIN" ]] || { echo "smoke: no $BIN (cmake --build build/hp7)"; exit 1; }
-[[ -f "$ROOT/game-hp7/files/default.xex" ]] || { echo "smoke: no game-hp7/files (your disc, extracted)"; exit 1; }
-T="$(mktemp -d "${TMPDIR:-/tmp}/hp7-smoke.XXXXXX")"
+SECS="${1:-60}"; BIN="$(cd "$(dirname "${2:-$ROOT/build/hp7b/runtime/hpdh2}")" && pwd)/$(basename "${2:-hpdh2}")"
+[[ -x "$BIN" ]] || { echo "smoke: no $BIN (cmake --build build/hp7b)"; exit 1; }
+[[ -f "$ROOT/game-hp7b/files/default.xex" ]] || { echo "smoke: no game-hp7b/files (your disc, extracted)"; exit 1; }
+T="$(mktemp -d "${TMPDIR:-/tmp}/hp7b-smoke.XXXXXX")"
 mkdir -p "$T/home" "$T/run/build"
 set +e
-( cd "$T/run" && HOME="$T/home" NFSMW_GAME_DIR="$ROOT/game-hp7/files" NFSMW_MUTE=1 \
+( cd "$T/run" && HOME="$T/home" NFSMW_GAME_DIR="$ROOT/game-hp7b/files" NFSMW_MUTE=1 \
   NFSMW_INPUT_SCRIPT="12:START,20:START" NFSMW_UI_KEYS="$((SECS - 20)):F1,$((SECS - 17)):F1" \
   NFSMW_CHECK_PRESENT_SEC="$((SECS - 18)),$((SECS - 8)),$((SECS - 5))" timeout "$SECS" "$BIN" > "$T/run.log" 2>&1 )
 rc=$?

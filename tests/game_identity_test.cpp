@@ -51,29 +51,29 @@ namespace
 
     void Names()
     {
-        CHECK(std::string_view(SB_APP_NAME) == "Harry Potter and the Deathly Hallows - Part 1", "%s", SB_APP_NAME);
-        CHECK(std::string_view(SB_GAME_NAME) == "Harry Potter and the Deathly Hallows - Part 1", "%s", SB_GAME_NAME);
+        CHECK(std::string_view(SB_APP_NAME) == "Harry Potter and the Deathly Hallows - Part 2", "%s", SB_APP_NAME);
+        CHECK(std::string_view(SB_GAME_NAME) == "Harry Potter and the Deathly Hallows - Part 2", "%s", SB_GAME_NAME);
         CHECK(SB_HAS_RELEASES == 1, "Check for Updates asks the GitHub releases");
-        CHECK(std::string_view(SB_GITHUB_REPO) == "sanyokkua/hp7-dh-part1-x360-port", "%s", SB_GITHUB_REPO);
-        CHECK(std::string_view(SB_FILE_PREFIX) == "hp7-dh1", "%s", SB_FILE_PREFIX);
-        CHECK(std::string_view(install::kPickedSubfolder) == "Deathly Hallows Part 1 Game", "%s", install::kPickedSubfolder);
+        CHECK(std::string_view(SB_GITHUB_REPO) == "sanyokkua/hp7-dh-part2-x360-port", "%s", SB_GITHUB_REPO);
+        CHECK(std::string_view(SB_FILE_PREFIX) == "hp7-dh2", "%s", SB_FILE_PREFIX);
+        CHECK(std::string_view(install::kPickedSubfolder) == "Deathly Hallows Part 2 Game", "%s", install::kPickedSubfolder);
         CHECK(std::string_view(SB_GAME_SUPPORTED_DISC).find("USA Xbox 360 release") != std::string_view::npos, "%s",
             SB_GAME_SUPPORTED_DISC);
         CHECK(std::string_view(SB_GAME_UNSUPPORTED).find("aren't supported yet") != std::string_view::npos, "%s", SB_GAME_UNSUPPORTED);
-        CHECK(std::string_view(SB_WINDOWS_EXE) == "HP7-DH1.exe", "%s", SB_WINDOWS_EXE);
+        CHECK(std::string_view(SB_WINDOWS_EXE) == "HP7-DH2.exe", "%s", SB_WINDOWS_EXE);
         // The player folder: ~/Library/Application Support/<it>/ on a Mac.
 #if defined(__APPLE__) || defined(_WIN32)
-        CHECK(std::string_view(kUserFolderName) == "Harry Potter and the Deathly Hallows - Part 1", "%s", kUserFolderName);
+        CHECK(std::string_view(kUserFolderName) == "Harry Potter and the Deathly Hallows - Part 2", "%s", kUserFolderName);
         CHECK(std::string(SB_WINDOWS_LOGS) == std::string("%LOCALAPPDATA%\\") + kUserFolderName + "\\logs", "%s vs %s",
             SB_WINDOWS_LOGS, kUserFolderName);
 #else
-        CHECK(std::string_view(kUserFolderName) == "hp7-dh1", "%s", kUserFolderName);
+        CHECK(std::string_view(kUserFolderName) == "hp7-dh2", "%s", kUserFolderName);
 #endif
 #if defined(__APPLE__) && !TARGET_OS_IOS
         const char* home = std::getenv("HOME");
         if (home && !std::getenv("XDG_DATA_HOME"))
             CHECK(UserDataBase() / DataFolderName() ==
-                      std::filesystem::path(home) / "Library/Application Support/Harry Potter and the Deathly Hallows - Part 1",
+                      std::filesystem::path(home) / "Library/Application Support/Harry Potter and the Deathly Hallows - Part 2",
                 "the Mac player folder: %s", (UserDataBase() / DataFolderName()).string().c_str());
 #endif
     }
@@ -100,11 +100,11 @@ namespace
     void Windows(const std::string& root)
     {
         const std::string rcmake = Read(root + "/runtime/CMakeLists.txt");
-        CHECK(Has(rcmake, "set(SB_WINDOWS_EXE_NAME HP7-DH1)\n    set_target_properties(SpeedBreaker PROPERTIES OUTPUT_NAME ${SB_WINDOWS_EXE_NAME})"),
-            "runtime/CMakeLists.txt names the exe HP7-DH1");
+        CHECK(Has(rcmake, "set(SB_WINDOWS_EXE_NAME HP7-DH2)\n    set_target_properties(SpeedBreaker PROPERTIES OUTPUT_NAME ${SB_WINDOWS_EXE_NAME})"),
+            "runtime/CMakeLists.txt names the exe HP7-DH2");
         CHECK(Has(rcmake, "/PDBALTPATH:${SB_WINDOWS_EXE_NAME}.pdb"), "the debug record names the game's .pdb");
         const std::string rc = Read(root + "/runtime/platform/win32/speedbreaker.rc");
-        CHECK(Has(rc, "#define SB_RC_FILE \"HP7-DH1.exe\""), "speedbreaker.rc: the file name");
+        CHECK(Has(rc, "#define SB_RC_FILE \"HP7-DH2.exe\""), "speedbreaker.rc: the file name");
         CHECK(Has(rc, "1 ICON SB_RC_ICON") && Has(rc, "1 24 SB_RC_MANIFEST"), "speedbreaker.rc uses them");
         for (const char* file : { "main.cpp", "gpu/renderer.cpp" })
         {
@@ -123,7 +123,7 @@ namespace
         while (!version.empty() && (version.back() == '\n' || version.back() == '\r' || version.back() == ' '))
             version.pop_back();
         CHECK(!version.empty() && version.find_first_not_of("0123456789.") == std::string::npos, "VERSION holds x.y.z");
-        CHECK(Has(cmake, "file(STRINGS \"${CMAKE_CURRENT_SOURCE_DIR}/VERSION\" SB_VERSION_HP7 LIMIT_COUNT 1)"),
+        CHECK(Has(cmake, "file(STRINGS \"${CMAKE_CURRENT_SOURCE_DIR}/VERSION\" SB_VERSION_HP7B LIMIT_COUNT 1)"),
             "CMakeLists.txt reads VERSION");
         CHECK(Has(cmake, "project(SpeedBreaker VERSION ${SB_VERSION} LANGUAGES C CXX)"), "project() takes the game's version");
         const std::string log = Read(root + "/CHANGELOG.md");

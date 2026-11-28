@@ -3,14 +3,14 @@
 #   - the disc's files by name (*.xex, *.big, *.xmv, *.wmv, $SystemUpdate, *.iso; DH1's *.pck, *.bin.gz, *.vp6,
 #     *_anim.bin, AvatarAssetPack, database.xmplr, nuiidentity.bin.be, nxeart) or the recompiled code by name
 #     (ppc_recomp.*, ppc_func_mapping.cpp, ppc_config.h, libNfsmwRecompLib.a) or the game's program (the app's
-#     Contents/MacOS/hpdh1) or the decrypted image (image.bin), or an icon (*.icns: the game's icon is made from the
+#     Contents/MacOS/hpdh2) or the decrypted image (image.bin), or an icon (*.icns: the game's icon is made from the
 #     player's disc at install time; the DMG has none)
 #   - a file with more than 50 distinct recompiled function names (sub_8XXXXXXX): the runtime refers to the game's
-#     functions by address, so its files name at most 1 (hp7.toml; 0.0.1's kit); a recompiled .cpp names hundreds to
+#     functions by address, so its files name at most 1 (hp7b.toml; 0.0.1's kit); a recompiled .cpp names hundreds to
 #     thousands, ppc_recomp_shared.h every one: recompiled code under another name
-#   - any file with the SHA-256 of a disc file (the manifest's 240 files; game-hp7/files/$SystemUpdate's when present)
+#   - any file with the SHA-256 of a disc file (the manifest's 240 files; game-hp7b/files/$SystemUpdate's when present)
 #     or of a file XenonRecomp makes (the kit's recomp/ppc.sha256)
-#   - two or more of 1024 64-byte windows of the decrypted default.xex's .text (game-hp7/survey/image.bin, the
+#   - two or more of 1024 64-byte windows of the decrypted default.xex's .text (game-hp7b/survey/image.bin, the
 #     loaded image: the XEX on the disc is encrypted and compressed, so its own bytes would say nothing; windows of
 #     padding are skipped) in one file
 #   - this Mac's home folder path (the builder's)
@@ -27,7 +27,7 @@ while IFS= read -r f; do bad "a game file by name: ${f#$MNT/}"; done < <(find "$
   -o -iname '*.pck' -o -iname '*.bin.gz' -o -iname '*.vp6' -o -iname '*_anim.bin' -o -name AvatarAssetPack \
   -o -name database.xmplr -o -name nuiidentity.bin.be -o -name nxeart \
   -o -name ppc_func_mapping.cpp -o -name ppc_config.h -o -name 'libNfsmwRecompLib*' -o -iname image.bin \
-  -o -path '*.app/Contents/MacOS/hpdh1' -o -path '*.app/Contents/MacOS/SpeedBreaker' -o -iname '*.icns' \) -not -path "$MNT/Applications/*")
+  -o -path '*.app/Contents/MacOS/hpdh2' -o -path '*.app/Contents/MacOS/SpeedBreaker' -o -iname '*.icns' \) -not -path "$MNT/Applications/*")
 python3 -I - "$MNT" "$ROOT" <<'PY' || fail=1
 import glob, hashlib, os, re, struct, sys
 mnt, root = sys.argv[1], sys.argv[2]
@@ -48,10 +48,10 @@ for p in files(mnt):
 print('most recompiled function names in one file: %d (%s)' % most)
 # the disc's files and XenonRecomp's output, by SHA-256
 known = {}
-man = open(os.path.join(root, 'runtime', 'install', 'manifest_hp7.inc')).read()
+man = open(os.path.join(root, 'runtime', 'install', 'manifest_hp7b.inc')).read()
 for name, sha in re.findall(r'MANIFEST_FILE\("([^"]+)", \d+ull, "([0-9a-f]{64})"\)', man):
     known[sha] = 'the disc\'s ' + name
-upd = os.path.join(root, 'game-hp7', 'files', '$SystemUpdate')
+upd = os.path.join(root, 'game-hp7b', 'files', '$SystemUpdate')
 for p in glob.glob(os.path.join(upd, '**', '*'), recursive=True):
     if os.path.isfile(p) and os.path.getsize(p) >= 64:
         known[hashlib.sha256(open(p, 'rb').read()).hexdigest()] = 'the disc\'s ' + os.path.relpath(p, upd)
@@ -60,7 +60,7 @@ for p in glob.glob(os.path.join(mnt, '*.app', 'Contents', 'Resources', 'kit', 'r
         sha, name = line.split()
         known[sha] = 'recompiled ' + name
 # the decrypted program's code
-image = os.path.join(root, 'game-hp7', 'survey', 'image.bin')
+image = os.path.join(root, 'game-hp7b', 'survey', 'image.bin')
 windows = []
 if os.path.isfile(image):
     d = open(image, 'rb').read()
@@ -82,7 +82,7 @@ if os.path.isfile(image):
                 break
     windows = windows[:NWIN]
 else:
-    print('note: no game-hp7/survey/image.bin here: the code-window check was skipped')
+    print('note: no game-hp7b/survey/image.bin here: the code-window check was skipped')
 home = os.path.expanduser('~').encode()
 count = 0
 for p in files(mnt):

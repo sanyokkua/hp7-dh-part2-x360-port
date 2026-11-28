@@ -6,10 +6,10 @@
 
 #define SB_RC_ICON "speedbreaker.ico"
 #define SB_RC_MANIFEST "speedbreaker.manifest"
-#define SB_RC_NAME "Harry Potter and the Deathly Hallows - Part 1"
-#define SB_RC_DESCRIPTION "Harry Potter and the Deathly Hallows - Part 1"
-#define SB_RC_INTERNAL "HP7-DH1"
-#define SB_RC_FILE "HP7-DH1.exe"
+#define SB_RC_NAME "Harry Potter and the Deathly Hallows - Part 2"
+#define SB_RC_DESCRIPTION "Harry Potter and the Deathly Hallows - Part 2"
+#define SB_RC_INTERNAL "HP7-DH2"
+#define SB_RC_FILE "HP7-DH2.exe"
 
 1 ICON SB_RC_ICON
 

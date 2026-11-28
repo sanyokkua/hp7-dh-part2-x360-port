@@ -1,15 +1,15 @@
 # SpeedBreaker. GPL-3.0-or-later (see COPYING).
 #
-#   cmake -S . -B build/hp7 -G Ninja -DCMAKE_BUILD_TYPE=Release -DSB_GAME=hp7 \
+#   cmake -S . -B build/hp7b -G Ninja -DCMAKE_BUILD_TYPE=Release -DSB_GAME=hp7b \
 #         -DCMAKE_C_COMPILER=/opt/homebrew/opt/llvm/bin/clang \
 #         -DCMAKE_CXX_COMPILER=/opt/homebrew/opt/llvm/bin/clang++
-#   ninja -C build/hp7
+#   ninja -C build/hp7b
 #
 # The players' build is tools/make_dmg.sh's (Apple's clang, the installer kit).
 # The Windows branches below are the SpeedBreaker runtime's (clang-cl,
 # lld-link, the static C runtime); this port is built and tested on macOS only.
 #
-# Needs ppc-hp7/ (XenonRecomp output from your own default.xex) and tools/
+# Needs ppc-hp7b/ (XenonRecomp output from your own default.xex) and tools/
 # (scripts/setup_tools.sh). -DSB_TESTS=ON adds the unit tests (tests/; run
 # them with ctest from the build folder).
 cmake_minimum_required(VERSION 3.20)
@@ -65,18 +65,18 @@ if(CMAKE_HOST_APPLE AND NOT CMAKE_SYSTEM_NAME STREQUAL "iOS")
     endif()
 endif()
 
-# The game a build is for (-DSB_GAME=...): one value today, hp7, Harry Potter
-# and the Deathly Hallows - Part 1 (Xbox 360, USA, title 454108F9): ppc-hp7/ from
-# config/hp7/hp7.toml, its own code in runtime/game/hp7/. It was forked from
-# the Half-Blood Prince port (a different engine: EA Bright Light). The engine
+# The game a build is for (-DSB_GAME=...): one value today, hp7b, Harry Potter
+# and the Deathly Hallows - Part 2 (Xbox 360, USA, title 45410955): ppc-hp7b/ from
+# config/hp7b/hp7b.toml, its own code in runtime/game/hp7b/. It was forked from
+# the Deathly Hallows - Part 1 port (same engine: EA Bright Light). The engine
 # (runtime/ but its game hooks) is shared; a game's hooks replace recompiled
 # functions by guest address, so a build compiles only its own game's.
 # The runtime was inherited from SpeedBreaker (NFS on Xbox 360): none of its
 # NFS games (SB_GAME_CARBON, _PROSTREET, _UNDERCOVER, _MW) is built here.
-set(SB_GAME "hp7" CACHE STRING "The game: hp7 (Harry Potter and the Deathly Hallows - Part 1)")
-set_property(CACHE SB_GAME PROPERTY STRINGS hp7)
-if(NOT SB_GAME MATCHES "^(hp7)$")
-    message(FATAL_ERROR "SB_GAME=${SB_GAME}: hp7")
+set(SB_GAME "hp7b" CACHE STRING "The game: hp7b (Harry Potter and the Deathly Hallows - Part 2)")
+set_property(CACHE SB_GAME PROPERTY STRINGS hp7b)
+if(NOT SB_GAME MATCHES "^(hp7b)$")
+    message(FATAL_ERROR "SB_GAME=${SB_GAME}: hp7b")
 endif()
 message(STATUS "Game: ${SB_GAME}")
 
@@ -85,9 +85,9 @@ message(STATUS "Game: ${SB_GAME}")
 # names, the Mac app's version, the installer and its DMG (tools/make_dmg.sh).
 # CHANGELOG.md has an entry for each version (the in-game "What's new" note
 # is built from it: runtime/CMakeLists.txt).
-file(STRINGS "${CMAKE_CURRENT_SOURCE_DIR}/VERSION" SB_VERSION_HP7 LIMIT_COUNT 1)
+file(STRINGS "${CMAKE_CURRENT_SOURCE_DIR}/VERSION" SB_VERSION_HP7B LIMIT_COUNT 1)
 set_property(DIRECTORY APPEND PROPERTY CMAKE_CONFIGURE_DEPENDS "${CMAKE_CURRENT_SOURCE_DIR}/VERSION")
-set(SB_VERSION ${SB_VERSION_HP7})
+set(SB_VERSION ${SB_VERSION_HP7B})
 project(SpeedBreaker VERSION ${SB_VERSION} LANGUAGES C CXX)
 
 set(CMAKE_CXX_STANDARD 20)
