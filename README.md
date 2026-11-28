@@ -3,9 +3,12 @@
 *Harry Potter and the Deathly Hallows – Part 2* (EA Bright Light / Electronic Arts), the Xbox 360 version, ported to run
 natively on Apple Silicon Macs.
 
-**Version 0.1.0 (unreleased).** TBD (DH2 port in progress): what is played, speed and resolution are not known yet. There is
-no release yet, so there is no download. The installer is meant to work the series' way: it builds the game on your Mac from
-your own disc.
+**Version 0.1.0** ([Releases](https://github.com/sanyokkua/hp7-dh-part2-x360-port/releases)). Played for 21 minutes in one
+go: the opening, Gringotts (the walk down, the escort, the fights and the dragon's fire) and Hogsmeade (the street fights
+with Expelliarmus and Stupefy), with saving and Continue. No rendering problems seen. On an M1 Pro with Gameplay Frame Rate
+60, gameplay holds 60 fps at 1x the console's resolution (Internal Resolution Auto picks 1x then); 1.5x runs at 55-57 fps
+and 2x at 46-48 (the GPU is the limit). At the game's own 30 fps, Auto draws at 2x. Cutscenes and movies run at the game's
+own 30 fps. It installs the series' way: the installer builds the game on your Mac from your own disc.
 
 ## What it is
 
@@ -28,9 +31,9 @@ Almost everything here is other people's work, and this is their port as much as
   runtime.
 - [The Simpsons Game recomp](https://github.com/steph2cx/simpsons-recomp) by **steph2cx** (another EA game of 2007 on
   XenonRecomp, on Apple Silicon) was read for the traps to expect.
-- The [Half-Blood Prince port](https://github.com/sanyokkua/hp6-hbp-x360-port) is the base this port was forked from:
-  the same runtime and the same installer kit (not the same engine: Half-Blood Prince is EA UK's, this game is EA
-  Bright Light's, and the Half-Blood Prince hooks were removed).
+- The [Deathly Hallows – Part 1 port](https://github.com/sanyokkua/hp7-dh-part1-x360-port) is the base this port was
+  forked from: the same engine (EA Bright Light's), runtime and installer kit; its hooks were found again in this game's
+  program (it is a different build, with a newer Xbox 360 SDK).
 - The installer and its kit follow the series' ports ([Goblet of Fire](https://github.com/sanyokkua/hp4-gof-xbox-port),
   [NFS Underground 2](https://github.com/sanyokkua/nfsu2-xbox-port)), whose model comes from LeoDeadware's
   [NFSU2Deadware](https://github.com/LeoDeadware/NFSU2Deadware).
@@ -70,7 +73,8 @@ The app's icon is made from the game's own title image on your disc, like the ot
 ### Controls
 
 **A controller** works as on the Xbox 360: anything macOS knows (Xbox, PlayStation, MFi). Connect it before or while the
-game runs. Which controls the game uses: TBD (DH2 port in progress).
+game runs. The game's own Options > Controls page shows what each button does (cast with RT, lock on with LT, Protego,
+cover, the spell shortcuts).
 
 **The keyboard** works as a controller at the same time. The defaults (Settings > Controls changes them, two keys for
 each control):
@@ -109,15 +113,16 @@ applies at once. At the bottom: **Reset page**, **Close** and **Quit Game**.
 | Display | Fullscreen | On, **Off** | the whole screen without a window frame; the picture keeps its 16:9 shape |
 | | V-Sync | **On**, Off | each picture waits for the display's refresh (no tearing) |
 | | Brightness | -5 to +5, **0** | lighter or darker shadows and mid-tones |
+| | Gameplay Frame Rate | **30**, 60 | 60 fps in play; cutscenes, movies and menus stay at the game's own 30 |
 | | Xbox 360 Display Gamma | **On**, Off | the gamma ramp the game sets for the console's TV output |
 | | HDR Output | On, **Off** | only on an HDR (EDR) screen such as a MacBook Pro's: highlights above normal white |
 | | HDR Strength | **2x**, 3x, 4x | how bright HDR highlights get |
 | Graphics | Anti-Aliasing | **On**, Off | an FXAA-style pass over the finished picture |
 | | Upscaling | **Bicubic**, Bilinear, FSR 1 | how the picture is resized to the window |
 | | Sharpening | 0 to 1, **0.3** | extra sharpness after resizing |
-| | Anisotropic Filtering | **Auto** (4x on a Mac's built-in GPU), Off, 2x, 4x, 8x, 16x | floors and walls at an angle stay sharp |
+| | Anisotropic Filtering | **Auto** (4x on a Mac's built-in GPU), Original, Off, 2x, 4x, 8x, 16x | floors and walls at an angle stay sharp |
 | | Mipmaps | **On**, Off | the game's smaller textures in the distance (no shimmer) |
-| | Internal Resolution | **Auto** (up to 2x on a built-in GPU), 1x (720p), 1.5x, 2x, 3x (2160p) | how many pixels the game draws |
+| | Internal Resolution | **Auto** (on a built-in GPU: 1x at 60 fps, up to 2x at 30), 1x (720p), 1.5x, 2x, 3x (2160p) | how many pixels the game draws |
 | Audio | Master Volume | 0-100%, **100%** | all the game's sound, before the Mac's volume |
 | | Mute | On, **Off** | silences the game |
 | | Mute in Background | On, **Off** | silences the game while another app is in front |
@@ -126,9 +131,11 @@ applies at once. At the bottom: **Reset page**, **Close** and **Quit Game**.
 | | Vibration | **On**, Off | controller rumble when the game asks for it |
 | Controls | 24 rows | the keys above | two keys for each Xbox 360 control |
 | Advanced | Performance Overlay | On, **Off** | frames a second, frame, CPU and GPU time, top left |
+| | Check for Updates | | asks GitHub for a newer release (only when you press it) |
 | | Save Bug Report | | a zip on the Desktop: recent logs, crash and hang reports, settings, a system summary and a screenshot |
 
-**Cutscenes** can be skipped: press **Start** or **Back** (Return or Esc on the keyboard) while one plays; the game moves on to what follows.
+**Cutscenes** can be skipped with **B** (Backspace on the keyboard) when the game shows "(B) To skip movie", the first
+time too (on the console only cutscenes already seen could be skipped). The game ends the cutscene and its sound itself.
 
 The game's own **Options** (on its main and pause menus) are there as on the console.
 
@@ -153,11 +160,27 @@ To remove the game, delete **Harry Potter and the Deathly Hallows - Part 2** fro
 
 ### Known limits
 
-TBD (DH2 port in progress). Nothing has been played or checked yet.
+- Played and checked so far: the opening, Gringotts and Hogsmeade, saving and Continue. The chapters after Hogsmeade
+  haven't been played through yet.
+- At 1.5x and 2x gameplay runs below 60 fps on an M1 Pro (55-57 and 46-48 fps): Auto picks 1x at the 60 fps setting.
+  Faster chips (an M3-or-later Max or Ultra) get up to 2x at 60; that is not measured.
+- Only the USA disc (title 45410955) is supported.
+- HDR Output and Fullscreen were tried on a MacBook Pro's built-in screen only. Vibration was checked as far as the
+  controller layer (the game asks for rumble when you cast), not on a real controller's motors.
+- Check for Updates says there is no release until the first one is published.
 
 ## Screenshots
 
-TBD (DH2 port in progress).
+<p align="center">
+  <img src="docs/screenshots/gringotts.webp" width="49%" alt="Gringotts: Harry walking down to the vaults">
+  <img src="docs/screenshots/gringotts-escort.webp" width="49%" alt="Gringotts: following Hermione and Griphook">
+  <img src="docs/screenshots/hogsmeade.webp" width="49%" alt="Hogsmeade: a duel in the snow">
+  <img src="docs/screenshots/shell-cottage.webp" width="49%" alt="Shell Cottage: Harry, Ron, Hermione and Griphook on the beach">
+  <img src="docs/screenshots/title.webp" width="49%" alt="The title screen">
+  <img src="docs/screenshots/settings.webp" width="49%" alt="The settings menu over the title">
+</p>
+
+The pictures are the game's own frames at 2x resolution.
 
 ## How it works
 
@@ -165,7 +188,7 @@ The Xbox 360 runs the game's program, `default.xex` (PowerPC code, encrypted and
 three-core IBM CPU with Microsoft's kernel and ATI's Xenos graphics chip. A Mac has none of these, so:
 
 - **The program is translated once.** XenonRecomp reads `default.xex`, finds its functions and writes each as a C++
-  function (size of the output: TBD). Apple's compiler turns that into ARM code for your Mac. This happens on
+  function (125 MB of C++ in 73 files). Apple's compiler turns that into ARM code for your Mac. This happens on
   your Mac, from your disc, when you install: the download holds none of the game. The translated code is checked file by
   file against the code this release was tested with.
 - **A runtime stands in for the console.** What the game asked of the Xbox 360's kernel and system (threads, files,
@@ -174,11 +197,17 @@ three-core IBM CPU with Microsoft's kernel and ATI's Xenos graphics chip. A Mac 
 - **Graphics:** the game still writes the Xenos chip's command lists. The runtime reads them, translates the chip's
   shaders to SPIR-V and draws with Vulkan, which MoltenVK runs on Metal, at a higher resolution, then anti-aliases and
   scales the picture for your screen.
-- **Sound and movies:** TBD (DH2 port in progress).
-- **The engine** is EA Bright Light's. Its details are TBD (DH2 port in progress).
-- **Hand-written parts** for this game (`runtime/game/hp7b/`): none yet. DH1's 60 fps hook and the Half-Blood Prince's
-  hooks (exit code of a thread, a tiling guard) were removed because their addresses belong to another executable; what
-  they did is in `runtime/game/hp7b/README.md`. Findings: [docs/PORTING.md](docs/PORTING.md).
+- **Sound and movies:** the game's sound is Audiokinetic Wwise on the console's XAudio (`.pck` files, the cutscenes'
+  sound included), with XMA decoded by FFmpeg and played through SDL. The movies (cutscenes, menu backgrounds) are WMV
+  files played by the Xbox 360 SDK's own XMV player, which is part of the game's code; they run at 30 fps.
+- **The engine** is EA Bright Light's (`Game_FINAL.exe`), the same as Part 1's, built with a newer Xbox 360 SDK
+  (2.0.20500, Part 1: 11775), so every address differs. Levels are zlib-compressed `.bin.gz` files.
+- **Hand-written parts** for this game (`runtime/game/hp7b/`): the 60 fps hook (`frame_time.cpp`: the game asks the
+  console for a picture every second refresh; the hook asks for every refresh except while a movie plays, and the game,
+  which times its world by its clock, keeps its speed) and the cutscene skip (`cutscene_skip.cpp`: the game's "seen this
+  movie" check always answers yes, so its own B skip works the first time). Made for this game in the runtime: Auto
+  internal resolution by frame-rate setting, the system dialogs the game can open (message box, keyboard). Findings:
+  [docs/PORTING.md](docs/PORTING.md).
 
 ## Architecture
 
@@ -227,7 +256,7 @@ flowchart TB
 | `config/hp7b/` | XenonRecomp's configuration for this game's `default.xex` (addresses and jump tables only) |
 | `recomp/` | builds the translated code into a library |
 | `thirdparty/` | XenonRecomp (hedge-dev's, with this project's patches applied) and extract-xiso, vendored |
-| `patches/` | the patches on XenonRecomp (`xenonrecomp/`, 0001-0015) and on FFmpeg (`ffmpeg/`) |
+| `patches/` | the patches on XenonRecomp (`xenonrecomp/`, 0001-0021) and on FFmpeg (`ffmpeg/`) |
 | `installer/`, `mac/` | the installer app and the scripts it runs on the player's Mac (disc import and check, build, icon, app) |
 | `tools/` | the installer kit and DMG, the LGPL source archive, the boot check, the publish check |
 | `scripts/` | dependencies, dev runs and screenshots, the recompiler's setup, the Mac app, disassembly |
@@ -249,7 +278,7 @@ scripts/recomp_hp7b.sh                        # XenonRecomp: default.xex -> ppc-
 cmake -S . -B build/hp7b -G Ninja -DCMAKE_BUILD_TYPE=Release -DSB_GAME=hp7b -DSB_TESTS=ON \
   -DCMAKE_C_COMPILER=/opt/homebrew/opt/llvm/bin/clang -DCMAKE_CXX_COMPILER=/opt/homebrew/opt/llvm/bin/clang++
 cmake --build build/hp7b && ctest --test-dir build/hp7b -j4
-tools/smoke.sh                               # boot check: 60 s, START, the settings menu, the last frame not black (not adapted to DH2 yet)
+tools/smoke.sh                               # boot check: 60 s, START, the settings menu, the last frame not black
 scripts/run_dev.sh /tmp/hp7b-run 600          # play this build with a throwaway HOME (SAVE_FROM=<save folder>)
 scripts/macos/build_deps.sh build/deps       # once, for the DMG: SDL3, Vulkan loader, glslang, SPIRV-Tools, FFmpeg-XMA for macOS 15
 tools/make_dmg.sh                            # the installer DMG (build/kit with Apple's clang), checked by tests/dmg_no_game_code.sh
