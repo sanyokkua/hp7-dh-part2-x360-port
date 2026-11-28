@@ -318,7 +318,7 @@ namespace settings
             { .id = Id::GameplayFrameRate, .category = Category::Display, .type = Type::Enum, .apply = Apply::Live, .hidden = kGameplayFrameRateHidden,
               .forced = kGameplayFrameRateHidden,
               .table = "video", .key = "gameplay_frame_rate", .label = "Gameplay Frame Rate",
-              .description = "Frames a second in the levels and menus, which the Xbox 360 held to 30: 30 as on the console, or 60 for smoother motion. The game times its world by the clock, so it keeps its speed. Movies (the cutscenes and the menus' backgrounds) stay at 30. Needs Frame Rate at 60. Applies immediately.",
+              .description = "Frames a second in the levels and menus, which the Xbox 360 held to 30: 30 as on the console, or 60 for smoother motion. The game times its world by the clock, so it keeps its speed. Movies (the cutscenes and the menus' backgrounds) stay at 30. Applies immediately.",
               .env = "NFSMW_GAMEPLAY_FPS", .defaultValue = kGameplayFrameRateDefault, .entries = kGameplayFrameRateEntries },
             // HFR (game/hfr.h): pictures between the 60 steps. At launch: the
             // game's command buffers are sized for it when its device is made.

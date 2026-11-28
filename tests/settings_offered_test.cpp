@@ -112,6 +112,9 @@ int main(int argc, char** argv)
                 gameplay = &o;
         CHECK(gameplay && !gameplay->hidden && !gameplay->forced, "Gameplay Frame Rate is offered");
         CHECK(settings::DefaultValue(Id::GameplayFrameRate) == 30, "Gameplay Frame Rate's default is the game's 30");
+        // Its help doesn't send the player to Frame Rate, a row this build doesn't show.
+        CHECK(gameplay && std::string_view(gameplay->description).find("Frame Rate at") == std::string_view::npos,
+            "Gameplay Frame Rate's description names the hidden Frame Rate row: %s", gameplay ? gameplay->description : "");
     }
     for (const settings::Option& o : settings::Options())
     {
