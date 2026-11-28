@@ -148,3 +148,98 @@ The game clock (`sub_821CC870`, dt at +72) is measured, and DH2 clamps a frame's
 - Audio: XMA only for the title and story-text music; gameplay and cutscene sound (Wwise `DH2_CS*.pck`) is not XMA. The mix
   is never silent in play (`NFSMW_AUDIO_LOG=1`: rms 0.02-0.11).
 - Soak: 10 min (Continue, CS01, Gringotts walk and combat with Stupefy, 1x, 60): no crash, no stub, no halt.
+
+## 8. Performance (2026-11-28)
+
+Goal: 60 fps gameplay at Gameplay Frame Rate 60 on the M1 Pro. Method as DH1 §11-§13 and `PORTING_DOCS/process.md` §4:
+`NFSMW_GPU_TIMING=1`, one frame's passes with `NFSMW_PASS_PROFILE=<frame>`, gains as paired windows in one run
+(`NFSMW_AB=<mask>`). Hogsmeade from the owner's save (Continue; the A presses of §7), Gringotts from the start-of-game
+save (Continue, B skips CS01). Every run had a Jellyfin x264 transcode on 6-8 CPU cores beside it (GPU idle otherwise);
+the window was the default 1280x720 points (2560x1440 pixels, so Auto = 2x).
+
+**Where a 2x frame goes.** The GPU is the limit at 1.5x and 2x: the guard stalls (12-16 ms/frame) are the render
+worker waiting for the dynamic vertex ring, as DH1 §11. At 1x the frame is vsync-paced (GPU 12.7 ms) and the CPU
+keeps up under the transcode load: per-thread CPU at 1x in Gringotts (60.0 fps) was `g8` (the game's main thread)
+380 ms/s = 6.3 ms a frame, `nfsmw-cp` 7.5 ms, `g33` a whole core (a polling thread, as DH1's `g21`). So the main
+thread doesn't limit yet and `tso_exempt` stays empty (DH1 §13's criteria apply when it does).
+
+One Hogsmeade gameplay frame (~1700 draws, 4.8M indices: 2.6M into the shadow cascades, 2.2M into the scene; 38-41
+passes, 31 resolves), GPU time by part, before the fixes below (`NFSMW_PASS_PROFILE`, frame 4500; gap marks cost a
+little each):
+
+| Part | 1x (ms) | 2x (ms) | What it is |
+|---|---|---|---|
+| Main lit pass | 4.0 | 6.3 | ~320 draws, `ps_70d8a9ad4ab4d1d4`: 4 shadow-map taps (3072x1024 depth, 6144x2048 at 2x), 2 screen-space buffers, 5 textures, a cube map |
+| Scene colour + depth resolves | 1.3 | 2.5 | 5 colour copies of the 1152x720 scene a frame (0.42 ms each at 2x: 4 samples into the hosted scaled texture, the 1x average into memory and the fused 1x texture) and its depth |
+| Shadow cascades: casters | 1.2 | 2.1 | 3 x 1024x1024 (2048x2048 at 2x: the cascades scale with Internal Resolution) |
+| Depth/normal pre-pass | 1.2 | 1.7 | 304 draws |
+| Barriers and sync before passes | 1.3 | 1.5 | the "+ before" of each pass |
+| Shadow: cascade resolves, slot fills, map load | 0.3 | 1.4 | 3 depth resolves into the 3072x1024 map (0.37 ms each at 2x), 1484 fresh scaled slots filled (0.18), the map untiled from the pool (0.13) |
+| Other scene passes | 0.4 | 1.2 | sky, alpha, particles, a 4-draw pass, a quarter-res pass |
+| Bloom chain | 0.8 | 0.8 | 288x180 / 144x90 / 72x45 passes, each a resolve: mostly barrier latency |
+| Draw clears (scene + shadow) | 0.4 | 1.0 | each clear is two one-draw passes, see below |
+| Full-screen shadow/light pass | 0.1 | 0.3 | `ps_fc3a48c5b508f555` |
+| **Total (in passes + between)** | **11.3** | **19.0** | + post-processing 0.7 (window) = GPU busy 12.6 / 21.7 |
+
+What scales with resolution and what doesn't (`NFSMW_GPU_EXP` experiments, 2x, separate runs, GPU busy 21.7 ms):
+- **Vertex and per-draw work is ~4.5 ms at any resolution.** Bit 128 (new: every draw scissored to one pixel) leaves
+  the main pass at 2.1 ms (of 6.25), the pre-pass 1.1, the cascades ~1.25: the game's geometry (1.6M triangles a
+  frame), drawn five times (three cascades, the pre-pass, the main pass).
+- **Textures: 4.2 ms** (bit 8, placeholders: 17.5 ms), of it 3.2 ms the 1024+ texel ones (new bit 32: 18.5 ms; render
+  targets and the shadow map, the main pass's 4 shadow taps first) and 0.8 ms the rest (new bit 64: 20.9 ms).
+  Anisotropic filtering costs nothing measurable (off 21.6, 4x 21.7, 16x 21.8 ms).
+- **Pass loads and stores.** With bit 128 a one-draw clear pass still costs 0.12-0.18 ms at 2x: the tile GPU loads and
+  stores the whole 2400x1440 colour+depth (or 2048x2048 depth) target around one rectangle.
+
+**Fixes** (both on by default, generic in `gpu/renderer.cpp`; backport candidates for hp5, hp6, DH1, ProStreet,
+Undercover; picture checked below):
+
+| Fix | Root cause | Switch / test | Paired gain at 2x (Hogsmeade) |
+|---|---|---|---|
+| Plain vertex shaders (`a458192`) | Every translated vertex shader carried the rectangle-list path (three source vertices and three copies of the 16 interpolators) for every draw, which raised its register use | `NFSMW_VS_PLAIN=0`, `NFSMW_AB=4`; `rect_list_test` (the variant split) | GPU 21.7 -> 21.3 ms, 46.0 -> 46.9 fps |
+| Untouched pages not filled (`f978d51`) | The first cascade's address range holds the other two cascades' tiles (32 of each row's 96 tiles are its own): ~1480 fresh scaled slots a frame were filled from the 1x data, which the next two cascades then wrote whole | `NFSMW_RESOLVE_UNTOUCHED=0`, `NFSMW_AB=8`; `resolve_cover_test` (`PageUntouched` against the resolve shader's address of every pixel) | 21.05 -> 20.9 ms, 47.5 -> 47.8 fps |
+
+New diagnostics (`7485301`): `NFSMW_DUMP_SHADERS=<dir>` (each shader's GLSL), `NFSMW_LOG_PS_TEXTURES=1` (each shader
+pair's textures: size, format, address), `NFSMW_GPU_EXP` bits 32, 64 and 128 (above).
+
+Picture: `NFSMW_AB=12` with every frame dumped across a window boundary (both fixes off in frame 4319, on in 4320;
+the pause menu over Hogsmeade, 2x): the PSNR between the two frames (41.2 dB) is that of two frames inside one window
+(40.9-41.8 dB), and both difference images show only what moves (embers, the menu's sparkle, mist); the scene, its
+shadows, lighting and bloom are the same.
+
+Paired at 1.5x (`NFSMW_AB=12`, both fixes): GPU 18.6 -> 18.1 ms, 53.9 -> 55.4 fps.
+
+**After the fixes** (gameplay, Gameplay Frame Rate 60, separate 110-130 s runs, last windows; the view differs a
+little between runs, so ±0.5 ms):
+
+| Internal resolution | Hogsmeade fps / GPU ms | Gringotts fps / GPU ms |
+|---|---|---|
+| 1x | **60.0** / 12.7 | **60.0** / 12.0-12.5 |
+| 1.5x | 57.5 / 17.4 | 55-57 / 17.5-18.3 |
+| Auto (2x) | 48.3 / 20.7 | 45.6-46.8 / 21.3-21.9 |
+
+The owner's settings (fullscreen on the MacBook Pro's display, HDR on, AA, bicubic + sharpening, 1.5x): 52.5 fps, GPU
+19.0 ms; with `NFSMW_HDR=0` 56.0 fps, 17.9 ms. HDR's offscreen scene and UI targets and its composite at the display's
+size cost ~1.25 ms a frame there (post-processing 2.21 -> 0.96 ms); bicubic over linear ~0.55 ms, AA ~0.3 ms.
+
+**Auto on an M1 Pro-class built-in GPU** (not changed; the rule is `WantedRenderScale` in `gpu/renderer.cpp`, budget 4
+= 2x2 for an integrated GPU, `video/scale_budget.h` for per-game budgets such as Carbon's): 2x can't reach 16.7 ms here
+(20.7-21.9 ms after the fixes), 1.5x is 1-1.5 ms short (55-57 fps, uneven pacing), 1x holds 60 with ~4 ms to spare.
+Recommendation: with Gameplay Frame Rate 60, DH2's Auto on an integrated GPU of the M1 Pro's class picks **1x** (or a
+Carbon-style half-step budget that stops at 1x1 there); with Gameplay Frame Rate 30 it keeps 2x (21 ms < 33 ms). Larger
+GPUs (M-series Max/Ultra) are unmeasured.
+
+**What remains at 2x** (~20.7 ms), largest first, and the ideas not done:
+- The main lit pass (6.3 ms: ~2.1 vertex, ~4.1 pixels, most of that its four shadow-map taps on the 6144x2048 scaled
+  map) and the geometry drawn five times (~4.5 ms). Inherent to the game's content at this scale; the cascades follow
+  Internal Resolution (a 1x shadow map at 2x would be cheaper but a softer picture than now).
+- Scene colour resolves, 5 a frame at ~0.42 ms (2x): the hosted scaled copy, the 1x average and its memory store in one
+  shader. A colour version of the deferred shadow resolve (DH1 §12) doesn't help here: the game draws into the scene
+  target right after each copy while the copy is sampled.
+- Draw clears (~1 ms at 2x, ~0.4 at 1x): the game clears each surface as a 1x strip and a 4x half-pitch rectangle
+  (gpu/draw_clear.h), so each clear is two one-draw passes in two images plus two propagation blits, and the pass after
+  it loads the whole target again. Idea: draw a clear aimed at the 4x layout into the open 1x pass (the rectangle mapped
+  2x2, `posScale` scaled) and bring the 4x layout up to date only if something other than a clear uses it.
+- The bloom chain (~0.8 ms): eight tiny passes, each followed by a resolve and a barrier; mostly latency.
+- HDR output at the display's size (~1.25 ms, above): a composite that scales the picture itself would drop the
+  offscreen scene target.
