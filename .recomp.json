@@ -1,0 +1,39 @@
+{
+  "$schema": "https://recomp.fyi/schema/v1.json",
+  "game": "Harry Potter and the Deathly Hallows – Part 2",
+  "system": "Xbox 360",
+  "type": "recomp",
+  "original": {
+    "region": "USA",
+    "serial": "45410955",
+    "sha1": "ac65d5a512d8c24aeeeffcabed540940b62b9243"
+  },
+  "project": "Harry Potter Deathly Hallows – Part 2 for Mac",
+  "status": "playable",
+  "targets": [
+    "macOS"
+  ],
+  "toolchain": "Xenonrecomp",
+  "approach": "Static recompilation of the Xbox 360 PowerPC code to C++ (XenonRecomp) on the SpeedBreaker runtime, Vulkan on MoltenVK",
+  "maintainers": [
+    {
+      "name": "sanyokkua",
+      "link": "https://github.com/sanyokkua"
+    }
+  ],
+  "links": [
+    {
+      "label": "Releases",
+      "url": "https://github.com/sanyokkua/hp7-dh-part2-x360-port/releases"
+    },
+    {
+      "label": "SpeedBreaker: Carbon",
+      "url": "https://github.com/SpeedBreakerProject/speedbreaker-carbon"
+    },
+    {
+      "label": "XenonRecomp",
+      "url": "https://github.com/hedge-dev/XenonRecomp"
+    }
+  ],
+  "notes": "macOS on Apple Silicon, USA disc only. Played about an hour without problems."
+}
