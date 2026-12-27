@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "id": "hp7b",
+  "title": "Harry Potter and the Deathly Hallows - Part 2",
+  "disc": "Harry Potter and the Deathly Hallows - Part 2 (USA; English, French, German, Italian, Spanish)",
+  "prefix": "HP7B",
+  "bundle_id": "io.github.sanyokkua.hp7dh2",
+  "category": "public.app-category.games",
+  "ready": true,
+  "xex": {
+    "title_id": "0x45410955",
+    "sha256": "885309ad787514674f35673287c74db0b2aced1906f2b4b962ec34ff3e247357",
+    "edition": "USA",
+    "other_editions": {}
+  },
+  "frameworks": ["libSDL3.0.dylib", "libxma.dylib"],
+  "copy": ["default.xex", "delta-global.bin.gz", "DH2_CharacterHistory.pck", "DH2_CS01.pck", "DH2_CS02.pck", "DH2_CS03a.pck", "DH2_CS03b.pck", "DH2_CS04.pck", "DH2_CS05.pck", "DH2_CS06.pck", "DH2_CS07a.pck", "DH2_CS07b.pck", "DH2_CS08.pck", "DH2_CS09.pck", "DH2_CS10.pck", "DH2_CS11.pck", "DH2_CS12.pck", "DH2_CS13.pck", "DH2_CS14.pck", "DH2_CS15.pck", "DH2_CS16.pck", "DH2_CS17.pck", "DH2_CS18.pck", "DH2_CS19.pck", "DH2_CS21.pck", "DH2_Data.pck", "DH2_English.pck", "DH2_FE.pck", "DH2_French.pck", "DH2_German.pck", "DH2_Italian.pck", "DH2_Spanish.pck", "DH2_Streamed.pck", "FE_CharSelect.bin.gz", "FE_CharSelect_anim.bin", "ff_forbidden_forest.bin.gz", "ff_forbidden_forest_anim.bin", "frontend~frontend_eng_gb.bin.gz", "frontend~frontend_fre_fr.bin.gz", "frontend~frontend_ger_de.bin.gz", "frontend~frontend_ita_it.bin.gz", "frontend~frontend_spa_es.bin.gz", "frontend~frontendlocation_eng_gb.bin.gz", "frontend~frontendlocation_fre_fr.bin.gz", "frontend~frontendlocation_ger_de.bin.gz", "frontend~frontendlocation_ita_it.bin.gz", "frontend~frontendlocation_spa_es.bin.gz", "gr_gringotts.bin.gz", "gr_gringotts_anim.bin", "hc_battle_1.bin.gz", "hc_battle_1_anim.bin", "hc_battle_1_boss.bin.gz", "hc_battle_1_boss_anim.bin", "hc_boathouse.bin.gz", "hc_boathouse_anim.bin", "hc_cos_room_fca.bin.gz", "hc_cos_room_fca_anim.bin", "hc_cos_tunnels.bin.gz", "hc_cos_tunnels_anim.bin", "hc_covered_bridge.bin.gz", "hc_covered_bridge_anim.bin", "hc_covered_bridge_fca.bin.gz", "hc_covered_bridge_fca_anim.bin", "hc_ror.bin.gz", "hc_ror_anim.bin", "hc_ror_fca.bin.gz", "hc_ror_fca_anim.bin", "hc_stairs_hall_comp_boss.bin.gz", "hc_stairs_hall_comp_boss_anim.bin", "hc_stairs_hall_complete.bin.gz", "hc_stairs_hall_complete_anim.bin", "hc_stairs_hall_dam_boss.bin.gz", "hc_stairs_hall_dam_boss_anim.bin", "hc_stairs_hall_dam_fca.bin.gz", "hc_stairs_hall_dam_fca_anim.bin", "hc_stairs_hall_damage.bin.gz", "hc_stairs_hall_damage_anim.bin", "hc_viaduct_court_dam_boss_1.bin.gz", "hc_viaduct_court_dam_boss_1_anim.bin", "hc_viaduct_court_dam_boss_2.bin.gz", "hc_viaduct_court_dam_boss_2_anim.bin", "hc_viaduct_court_dam_boss_3.bin.gz", "hc_viaduct_court_dam_boss_3_anim.bin", "hc_viaduct_court_dam_dawn.bin.gz", "hc_viaduct_court_dam_dawn_anim.bin", "hc_viaduct_court_dam_night.bin.gz", "hc_viaduct_court_dam_night_anim.bin", "hc_viaduct_courtyrd_complete.bin.gz", "hc_viaduct_courtyrd_complete_anim.bin", "hd", "hm_hogsmeade.bin.gz", "hm_hogsmeade_anim.bin", "pal"],
+  "data_files": ["*.pck", "*.gz", "*_anim.bin", "*.wmv"],
+  "space_needed_mb": 7000
+}

@@ -1,0 +1,12 @@
+# Harry Potter and the Deathly Hallows - Part 2: what only this game's program can tell the recompiler. mac/build_game.sh puts the paths before it, and after it the
+# helper addresses and the functions that tools/recomp/analyse.py found.
+setjmp_address = 0x825473F0
+longjmp_address = 0x825470D0
+skip_lr = false
+skip_msr = false
+ctr_as_local = false
+xer_as_local = false
+reserved_as_local = false
+cr_as_local = false
+non_argument_as_local = false
+non_volatile_as_local = false
